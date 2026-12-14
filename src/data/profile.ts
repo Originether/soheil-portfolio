@@ -1,0 +1,141 @@
+/**
+ * ============================================================================
+ *  PROFIL — informations personnelles, compétences, outils, parcours.
+ *  Toutes les valeurs ci-dessous sont FACTICES : remplacez-les librement.
+ * ============================================================================
+ */
+import type { Media } from "./projects";
+
+export const profile = {
+  name: "Soheil Sharshar",
+  initials: "SS",
+  role: "UX Designer",
+  /** Accroche courte affichée dans le hero d'accueil. */
+  tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+  /** Texte d'introduction plus long (accueil). */
+  intro:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Curabitur blandit tempus porttitor, vestibulum id ligula porta felis euismod semper. Donec ullamcorper nulla non metus auctor fringilla, maecenas faucibus mollis interdum.",
+  availability: "Lorem ipsum — disponible dès 2027",
+  email: "contact@soheil-sharshar.fr",
+  phone: "+33 6 00 00 00 00",
+  location: "Paris, France",
+  linkedin: { label: "linkedin.com/in/soheil-sharshar", url: "https://www.linkedin.com/in/soheil-sharshar" },
+  /** Lien vers le CV : déposez le PDF dans /public/media/cv-soheil-sharshar.pdf */
+  cv: { label: "Télécharger le CV (PDF)", url: "/media/cv-soheil-sharshar.pdf", ready: false },
+  footerNote:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.",
+  copyrightYear: 2026,
+
+  /** Médias d'illustration du hero d'accueil (vidéos 16:9). */
+  heroMedia: [
+    { type: "video", src: "/media/home/showreel-01.mp4", alt: "Showreel — extrait 1", ratio: "16/9", label: "Vidéo — 16:9" },
+    { type: "video", src: "/media/home/showreel-02.mp4", alt: "Showreel — extrait 2", ratio: "16/9", label: "Vidéo — 16:9" },
+  ] satisfies Media[],
+
+  about: {
+    intro:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod.",
+    statement: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+    portrait: {
+      type: "photo",
+      src: "/media/about/portrait.jpg",
+      alt: "Portrait de Soheil Sharshar",
+      ratio: "4/5",
+      label: "Photo — portrait",
+    } satisfies Media,
+  },
+};
+
+export type Skill = { title: string; text: string; media: Media };
+
+/** Compétences d'UX designer (page À propos). */
+export const skills: Skill[] = [
+  {
+    title: "UX Research",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui, cras justo odio dapibus ac facilisis in, egestas eget quam. Nulla vitae elit libero, a pharetra augue.",
+    media: { type: "photo", src: "/media/about/ux-research.jpg", alt: "Atelier de recherche utilisateur", ratio: "4/3", label: "Photo" },
+  },
+  {
+    title: "Entretiens & tests utilisateurs",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet.",
+    media: { type: "video", src: "/media/about/user-testing.mp4", alt: "Session de test utilisateur", ratio: "16/9", label: "Vidéo — 16:9" },
+  },
+  {
+    title: "Architecture de l'information",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam, pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis.",
+    media: { type: "image", src: "/media/about/information-architecture.png", alt: "Arborescence d'un service", ratio: "1/1", label: "Image" },
+  },
+  {
+    title: "Wireframing & prototypage",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
+    media: { type: "video", src: "/media/about/prototyping.mp4", alt: "Prototype interactif", ratio: "4/5", label: "Vidéo — 4:5" },
+  },
+  {
+    title: "UI Design & design systems",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Integer posuere erat a ante.",
+    media: { type: "render", src: "/media/about/design-system.png", alt: "Composants d'un design system", ratio: "16/10", label: "Rendu" },
+  },
+  {
+    title: "Design fiction & prospective",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Curabitur blandit tempus porttitor, nullam id dolor id nibh.",
+    media: { type: "render", src: "/media/about/design-fiction.png", alt: "Objet de design fiction", ratio: "3/4", label: "Rendu 3D" },
+  },
+  {
+    title: "Facilitation d'ateliers",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Donec id elit non mi porta gravida at eget metus.",
+    media: { type: "photo", src: "/media/about/workshop.jpg", alt: "Atelier de co-conception", ratio: "3/2", label: "Photo" },
+  },
+  {
+    title: "Product design / design industriel",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo. Praesent commodo cursus magna, vel scelerisque nisl.",
+    media: { type: "render", src: "/media/about/product-design.png", alt: "Rendu d'un objet industriel", ratio: "1/1", label: "Rendu 3D" },
+  },
+];
+
+/** Outils (badges). */
+export const tools = [
+  "Figma",
+  "FigJam",
+  "Protopie",
+  "Framer",
+  "Maze",
+  "Dovetail",
+  "Notion",
+  "Miro",
+  "Adobe Illustrator",
+  "Adobe After Effects",
+  "Blender",
+  "Rhino",
+  "KeyShot",
+  "HTML / CSS",
+];
+
+export type TimelineItem = { period: string; title: string; place: string; text: string };
+
+/** Parcours / formation (timeline). */
+export const timeline: TimelineItem[] = [
+  {
+    period: "2026",
+    title: "Stage UX designer",
+    place: "frog design — Lorem ipsum",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.",
+  },
+  {
+    period: "2024 — 2026",
+    title: "Master Lorem ipsum",
+    place: "École de design — Lorem",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam, pellentesque ornare.",
+  },
+  {
+    period: "2023",
+    title: "Lorem ipsum dolor",
+    place: "Studio — Dolor sit amet",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet.",
+  },
+  {
+    period: "2020 — 2023",
+    title: "Licence Lorem ipsum",
+    place: "Université — Consectetur",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.",
+  },
+];

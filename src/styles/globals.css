@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Variantes personnalisées
+   -------------------------------------------------------------------------- */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* « pinmode » : desktop + animations autorisées → section projets épinglée */
+@custom-variant pinmode (@media (min-width: 1024px) and (prefers-reduced-motion: no-preference));
+@custom-variant motion-safe (@media (prefers-reduced-motion: no-preference));
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+/* --------------------------------------------------------------------------
+   Design tokens — neutres (basculent selon le thème)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg: #f3f0ea;
+  --bg-elev: #fbfaf7;
+  --bg-sunken: #e9e5dd;
+  --fg: #141414;
+  --fg-muted: #57534d;
+  --fg-subtle: #6f6a63;
+  --line: rgb(20 20 20 / 0.12);
+  --line-strong: rgb(20 20 20 / 0.28);
+  --glass: rgb(251 250 247 / 0.72);
+  --stage-ink: #f5f2ec;
+  --ph-base: #d8d2c7;
+  --ph-deep: #bfb7aa;
+  --ph-accent: #ffffff;
+  --ph-ink: #2a2824;
+  --noise-opacity: 0.05;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0c0d;
+  --bg-elev: #151517;
+  --bg-sunken: #08080a;
+  --fg: #eeebe5;
+  --fg-muted: #a7a29a;
+  --fg-subtle: #8d8880;
+  --line: rgb(238 235 229 / 0.12);
+  --line-strong: rgb(238 235 229 / 0.3);
+  --glass: rgb(21 21 23 / 0.7);
+  --ph-base: #2b2a2e;
+  --ph-deep: #121214;
+  --ph-accent: #8a8680;
+  --ph-ink: #f5f2ec;
+  --noise-opacity: 0.06;
+  color-scheme: dark;
+}
+
+/* Couleurs du projet courant (injectées en style inline via data-project).
+   En clair, l'encre projet utilise la teinte « deep » (contraste AA sur fond clair) ;
+   en sombre, la teinte « accent » (lumineuse). */
+[data-project] {
+  --p-ink: var(--p-deep);
+}
+[data-theme="dark"] [data-project] {
+  --p-ink: var(--p-accent);
+}
+[data-project] ::selection {
+  background: var(--p-accent);
+  color: var(--p-deep);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-stage-ink: var(--stage-ink);
+  --color-p-base: var(--p-base);
+  --color-p-deep: var(--p-deep);
+  --color-p-accent: var(--p-accent);
+  --color-p-on: var(--p-on);
+  --color-p-ink: var(--p-ink);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Transition douce lors du changement de thème (classe posée ~600 ms) */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   Typographie fluide
+   -------------------------------------------------------------------------- */
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.2rem + 6.6vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.3rem + 4.2vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.25rem + 2.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility text-lead {
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1680px;
+  padding-inline: clamp(1.25rem, 0.6rem + 3vw, 4rem);
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   Grain / bruit subtil
+   -------------------------------------------------------------------------- */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 80;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain 8s steps(8) infinite;
+  }
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+}
+
+/* --------------------------------------------------------------------------
+   Lenis
+   -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Section projets épinglée (accueil) — état initial avant hydratation
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .projects-stage .project-panel:not(:first-child) {
+    visibility: hidden;
+  }
+  .projects-stage .project-panel:not(:first-child) .reveal-line {
+    transform: translateY(110%);
+  }
+}
+
+/* Indicateur de scroll */
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+.scroll-cue-bar {
+  animation: scroll-cue 1.8s var(--ease-in-out-quart) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-bar { animation: none; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Masque les barres de défilement horizontales parasites */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* --------------------------------------------------------------------------
+   Intro (écran de chargement) — voir src/components/intro
+   -------------------------------------------------------------------------- */
+/* L'overlay n'existe visuellement que si le script de <head> a posé data-intro="on". */
+.intro-overlay {
+  display: none;
+}
+html[data-intro="on"] .intro-overlay {
+  display: block;
+}
+/* Scroll du site bloqué pendant l'intro. */
+html[data-intro="on"],
+html[data-intro="on"] body {
+  overflow: hidden;
+}
+.intro-bg {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 46%, #fdfcf9 0%, transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, var(--bg) 40%, #e2ddd2 100%);
+}
+[data-theme="dark"] .intro-bg {
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 46%, #1b1c22 0%, transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, #0c0c0d 45%, #050506 100%);
+}
+.intro-box {
+  background: color-mix(in srgb, var(--bg-elev) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+/* Fallback sans WebGL : grille de dos de cartes. */
+.intro-card-back {
+  aspect-ratio: 5 / 7;
+  border-radius: 6%/4.3%;
+  background: var(--bg-sunken) center / cover no-repeat;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-card-back {
+    animation: intro-card-float 5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.37s);
+  }
+}
+@keyframes intro-card-float {
+  from {
+    transform: translateY(-4%) rotate(-2deg);
+  }
+  to {
+    transform: translateY(4%) rotate(2deg);
+  }
+}
