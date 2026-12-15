@@ -3,8 +3,8 @@ export const siteConfig = {
   role: "UX Designer",
   url: "https://soheilsharshar.com",
   description:
-    "Portfolio de Soheil Sharshar, UX designer : recherche utilisateur, design d'interfaces, design fiction et design produit.",
-  locale: "fr_FR",
+    "Portfolio of Soheil Sharshar, UX designer: user research, interface design, design fiction and product design.",
+  locale: "en_US",
 } as const;
 
 export const navItems = [

@@ -37,7 +37,7 @@ const TransitionContext = createContext<{
 
 export function usePageTransition() {
   const ctx = useContext(TransitionContext);
-  if (!ctx) throw new Error("usePageTransition doit être utilisé dans <PageTransitionProvider>");
+  if (!ctx) throw new Error("usePageTransition must be used within <PageTransitionProvider>");
   return ctx;
 }
 

@@ -5,7 +5,7 @@ import { RevealLine, Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "My Work",
-  description: "Sélection de projets de Soheil Sharshar : UX research, design d'application, design produit, design fiction.",
+  description: "Selected projects by Soheil Sharshar: UX research, app design, product design, design fiction.",
   alternates: { canonical: "/work" },
   openGraph: { title: "My Work — Soheil Sharshar", url: "/work" },
 };
@@ -15,7 +15,7 @@ export default function WorkPage() {
     <div className="pb-24 pt-32 md:pb-36 md:pt-44">
       <header className="container-x grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <p className="text-eyebrow text-fg-subtle">Sélection — {projects.length} projets</p>
+          <p className="text-eyebrow text-fg-subtle">Selection — {projects.length} projects</p>
           <h1 className="text-display-xl mt-5">
             <RevealLine>My Work</RevealLine>
           </h1>

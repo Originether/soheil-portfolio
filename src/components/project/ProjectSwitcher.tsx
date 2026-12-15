@@ -6,6 +6,7 @@ import { projects } from "@/data/projects";
 import { cn, pad2 } from "@/lib/utils";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { TLink } from "@/components/layout/PageTransition";
+import { projectGradientCss } from "@/components/ui/ProjectGradient";
 import { LogoFallback } from "@/components/three/LogoFallback";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -51,7 +52,7 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
                 ref={panelRef}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Choisir un projet"
+                aria-label="Choose a project"
                 tabIndex={-1}
                 className="mb-3 w-[min(92vw,24rem)] origin-bottom overflow-hidden rounded-3xl border border-line bg-bg-elev/95 p-2 text-fg shadow-2xl backdrop-blur-xl md:origin-bottom-right"
                 initial={{ opacity: 0, y: 16, scale: 0.96 }}
@@ -60,12 +61,12 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
                 transition={{ duration: 0.4, ease }}
               >
                 <div className="flex items-center justify-between px-3 py-2">
-                  <p className="text-eyebrow text-fg-subtle">Projets</p>
+                  <p className="text-eyebrow text-fg-subtle">Projects</p>
                   <button
                     type="button"
                     onClick={close}
                     className="grid size-11 place-items-center rounded-full hover:bg-fg/8"
-                    aria-label="Fermer le sélecteur de projets"
+                    aria-label="Close the project switcher"
                   >
                     <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
                       <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.5" />
@@ -85,7 +86,7 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
                         <TLink
                           href={`/work/${p.slug}`}
                           aria-current={active ? "page" : undefined}
-                          transitionColor={p.color.base}
+                          transitionColor={projectGradientCss(p.color)}
                           transitionLabel={p.title}
                           onClick={close}
                           className={cn(
@@ -95,13 +96,13 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
                           style={
                             {
                               "--sw-on": p.color.onColor,
-                              background: active ? p.color.base : undefined,
+                              background: active ? projectGradientCss(p.color) : undefined,
                             } as React.CSSProperties
                           }
                         >
                           <span
                             className="grid size-12 shrink-0 place-items-center rounded-xl p-1.5"
-                            style={{ background: active ? p.color.deep : p.color.base }}
+                            style={{ background: projectGradientCss(p.color) }}
                           >
                             <LogoFallback logo={p.logo} palette={p.color} />
                           </span>
@@ -130,10 +131,10 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
             onClick={() => setOpen((v) => !v)}
             className="flex min-h-12 items-center gap-3 rounded-full border border-line bg-glass py-1.5 pl-1.5 pr-5 text-sm text-fg shadow-lg backdrop-blur-xl transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span className="grid size-9 place-items-center rounded-full p-1" style={{ background: current?.color.base }}>
+            <span className="grid size-9 place-items-center rounded-full p-1" style={{ background: current ? projectGradientCss(current.color) : undefined }}>
               {current && <LogoFallback logo={current.logo} palette={current.color} />}
             </span>
-            <span className="font-medium">{open ? "Fermer" : "Projets"}</span>
+            <span className="font-medium">{open ? "Close" : "Projects"}</span>
             <span className="font-mono text-xs text-fg-subtle">
               {pad2(index + 1)}/{pad2(projects.length)}
             </span>

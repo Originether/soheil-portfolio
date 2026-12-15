@@ -1,26 +1,28 @@
 import { getAdjacentProjects, type Project } from "@/data/projects";
 import { TLink } from "@/components/layout/PageTransition";
 import { LogoFallback } from "@/components/three/LogoFallback";
+import { ProjectGradient, projectGradientCss } from "@/components/ui/ProjectGradient";
 
 /** Navigation bas de page : projet précédent / suivant, dans leur couleur. */
 export function ProjectPager({ project }: { project: Project }) {
   const { prev, next } = getAdjacentProjects(project.slug);
   const items = [
-    { p: prev, dir: "Projet précédent", arrow: "←" },
-    { p: next, dir: "Projet suivant", arrow: "→" },
+    { p: prev, dir: "Previous project", arrow: "←" },
+    { p: next, dir: "Next project", arrow: "→" },
   ];
   return (
-    <nav aria-label="Projets voisins" className="grid md:grid-cols-2">
+    <nav aria-label="Adjacent projects" className="grid md:grid-cols-2">
       {items.map(({ p, dir, arrow }, i) => (
         <TLink
           key={dir}
           href={`/work/${p.slug}`}
-          transitionColor={p.color.base}
+          transitionColor={projectGradientCss(p.color)}
           transitionLabel={p.title}
-          data-cursor={i === 0 ? "Précédent" : "Suivant"}
+          data-cursor={i === 0 ? "Previous" : "Next"}
           className="group relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden p-8 md:min-h-[24rem] md:p-12"
-          style={{ background: p.color.base, color: p.color.onColor }}
+          style={{ background: "#000", color: p.color.onColor }}
         >
+          <ProjectGradient color={p.color} shade="left" className="-z-20" />
           <span
             aria-hidden
             className="absolute inset-0 -z-10 bg-[radial-gradient(80%_80%_at_50%_120%,rgb(255_255_255/0.14),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"

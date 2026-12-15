@@ -20,21 +20,15 @@ export function LogoFallback({ logo, palette, className, title }: Props) {
 
   switch (logo) {
     case "ss":
+      // Deux S décalés : contour accent derrière, S plein devant (couleur du texte courant).
       return (
-        <svg {...common} fill="none">
-          <text
-            x="60"
-            y="78"
-            textAnchor="middle"
-            fontFamily="var(--font-display)"
-            fontWeight="700"
-            fontSize="58"
-            letterSpacing="-4"
-            fill={accent}
-            stroke={base}
-            strokeWidth="0.8"
-          >
-            SS
+        <svg {...common} fill="none" style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}>
+          <ellipse cx="60" cy="62" rx="56" ry="15" stroke={accent} strokeWidth="1" opacity="0.7" transform="rotate(-8 60 62)" />
+          <text x="72" y="86" textAnchor="middle" fontSize="74" fill="none" stroke={accent} strokeWidth="2.2">
+            S
+          </text>
+          <text x="48" y="80" textAnchor="middle" fontSize="74" fill="currentColor">
+            S
           </text>
         </svg>
       );

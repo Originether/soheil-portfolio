@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const options: { value: ThemeMode; label: string; icon: React.ReactNode }[] = [
   {
     value: "auto",
-    label: "Automatique (selon l'heure)",
+    label: "Automatic (time of day)",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden>
         <circle cx="12" cy="12" r="8.5" />
@@ -17,7 +17,7 @@ const options: { value: ThemeMode; label: string; icon: React.ReactNode }[] = [
   },
   {
     value: "light",
-    label: "Thème clair",
+    label: "Light theme",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden>
         <circle cx="12" cy="12" r="4" />
@@ -30,7 +30,7 @@ const options: { value: ThemeMode; label: string; icon: React.ReactNode }[] = [
   },
   {
     value: "dark",
-    label: "Thème sombre",
+    label: "Dark theme",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4" aria-hidden>
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" strokeLinejoin="round" />
@@ -58,7 +58,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <div
       role="radiogroup"
-      aria-label={`Thème (actuel : ${theme === "dark" ? "sombre" : "clair"})`}
+      aria-label={`Theme (current: ${theme === "dark" ? "dark" : "light"})`}
       onKeyDown={onKeyDown}
       className={cn("relative flex items-center rounded-full border border-line p-1", className)}
     >
@@ -81,7 +81,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           >
             {o.icon}
             {o.value === "auto" && (
-              <span className="sr-only">{active ? ` (actuellement ${theme === "dark" ? "sombre" : "clair"})` : ""}</span>
+              <span className="sr-only">{active ? ` (currently ${theme === "dark" ? "dark" : "light"})` : ""}</span>
             )}
           </button>
         );

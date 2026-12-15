@@ -5,18 +5,24 @@ import { projects } from "@/data/projects";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { clamp, cn, mixHex, pad2, smoothstep } from "@/lib/utils";
 import { useLenis } from "@/components/layout/SmoothScroll";
+import { ProjectGradient } from "@/components/ui/ProjectGradient";
 import { ProjectPanel } from "./ProjectPanel";
 import { homeStore } from "./homeStore";
 
 const N = projects.length;
-const BASES = projects.map((p) => p.color.base);
 const ACCENTS = projects.map((p) => p.color.accent);
 
-/** Couleur interpolée en continu entre deux projets (plateau autour de chaque projet). */
-function colorAt(list: string[], f: number) {
+/** Transition entre deux projets (plateau autour de chaque projet). */
+function blendAt(f: number) {
   const i = clamp(Math.floor(f), 0, N - 1);
   const j = Math.min(i + 1, N - 1);
   const t = smoothstep((f - i - 0.15) / 0.7);
+  return { i, j, t };
+}
+
+/** Couleur interpolée en continu entre deux projets. */
+function colorAt(list: string[], f: number) {
+  const { i, j, t } = blendAt(f);
   return mixHex(list[i], list[j], t);
 }
 
@@ -39,10 +45,18 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
     () => {
       const el = section.current!;
       const panels = gsap.utils.toArray<HTMLElement>(".project-panel", el);
+      const layers = gsap.utils.toArray<HTMLElement>("[data-stage-gradient]", el);
       const apply = (f: number) => {
         homeStore.f = f;
-        el.style.backgroundColor = colorAt(BASES, f);
         el.style.setProperty("--stage-accent", colorAt(ACCENTS, f));
+        // Fonds dégradés (mode épinglé) : le projet suivant se fond par-dessus le courant.
+        const { i, j, t } = blendAt(f);
+        layers.forEach((layer, k) => {
+          const o = k === i ? 1 : k === j ? t : 0;
+          layer.style.opacity = String(o);
+          layer.style.visibility = o > 0.001 ? "visible" : "hidden";
+          layer.dataset.paused = String(o < 0.001);
+        });
         const idx = Math.round(f);
         if (idx !== activeRef.current) {
           activeRef.current = idx;
@@ -177,13 +191,23 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
       ref={section}
       id="projets"
       aria-labelledby="projets-title"
-      className="projects-stage relative text-stage-ink"
-      style={{ backgroundColor: BASES[0] }}
+      className="projects-stage relative bg-black text-stage-ink"
     >
       <h2 id="projets-title" className="sr-only">
-        Projets sélectionnés
+        Selected projects
       </h2>
       <div ref={stage} className="relative pinmode:h-svh pinmode:overflow-hidden">
+        {/* Fonds dégradés animés, un par projet (mode épinglé ; en mode empilé, chaque panneau porte le sien) */}
+        {projects.map((p, i) => (
+          <ProjectGradient
+            key={p.slug}
+            color={p.color}
+            shade="left"
+            data-stage-gradient={i}
+            className="hidden pinmode:block"
+            style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
+          />
+        ))}
         {/* Dégradé de profondeur */}
         <div
           aria-hidden
@@ -196,7 +220,7 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
 
         {/* Progression latérale (cliquable) */}
         <nav
-          aria-label="Aller à un projet"
+          aria-label="Go to a project"
           className="absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-1 pinmode:flex xl:right-6"
         >
           {projects.map((p, i) => (

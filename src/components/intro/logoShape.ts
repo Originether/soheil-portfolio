@@ -26,7 +26,7 @@ function parsePath(d: string): Path {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${introConfig.SHAPE.VIEWBOX}"><path d="${d}"/></svg>`;
   const data = new SVGLoader().parse(svg);
   const path = data.paths[0]?.subPaths[0];
-  if (!path) throw new Error("Tracé du logo invalide (introConfig.SHAPE)");
+  if (!path) throw new Error("Invalid logo path (introConfig.SHAPE)");
   return path;
 }
 

@@ -83,7 +83,8 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  /* Libellés (eyebrows, compteurs) : Lato aussi, en capitales espacées. */
+  --font-mono: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -138,37 +139,39 @@ html.theme-anim *::after {
 @utility text-display-xl {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 1.2rem + 6.6vw, 8.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   font-weight: 600;
 }
 @utility text-display-lg {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 1.3rem + 4.2vw, 5.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   font-weight: 600;
 }
 @utility text-display-md {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.25rem + 2.2vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 @utility text-display-sm {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   font-weight: 600;
 }
 @utility text-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 @utility text-lead {
   font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
@@ -312,4 +315,119 @@ html[data-intro="on"] body {
   to {
     transform: translateY(4%) rotate(2deg);
   }
+}
+
+/* --------------------------------------------------------------------------
+   Dégradé animé des projets (ProjectGradient)
+   Noir → couleur du projet, avec des formes arrondies qui dérivent lentement.
+   -------------------------------------------------------------------------- */
+.project-gradient {
+  --gb: var(--g-base, var(--p-base, #3a3a3a));
+  --gd: var(--g-deep, var(--p-deep, #1a1a1a));
+  --ga: var(--g-accent, var(--p-accent, #9a9a9a));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+  pointer-events: none;
+  background:
+    radial-gradient(85% 75% at 92% 96%, color-mix(in oklab, var(--gb) 70%, transparent), transparent 72%),
+    linear-gradient(128deg, #000 0%, #000 22%, color-mix(in oklab, var(--gd) 75%, #000) 58%, var(--gb) 112%);
+}
+/* Voile de lisibilité au-dessus des formes */
+.project-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.project-gradient[data-shade="left"]::after {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) 38%, transparent 70%);
+}
+.project-gradient[data-shade="bottom"]::after {
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.35) 40%, transparent 75%);
+}
+
+.pg-blob {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 46% 54% 58% 42% / 44% 40% 60% 56%;
+  will-change: transform, border-radius;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+/* Grande forme principale (bas droite) */
+.pg-blob-1 {
+  width: max(62%, 34rem);
+  right: -16%;
+  bottom: -30%;
+  background: radial-gradient(circle at 38% 34%, color-mix(in oklab, var(--ga) 45%, var(--gb)) 0%, var(--gb) 34%, color-mix(in oklab, var(--gd) 60%, transparent) 62%, transparent 72%);
+  opacity: 0.95;
+  animation-name: pg-drift-a;
+  animation-duration: 19s;
+}
+/* Forme moyenne (haut droite) */
+.pg-blob-2 {
+  width: max(38%, 20rem);
+  right: 8%;
+  top: -18%;
+  background: radial-gradient(circle at 60% 40%, var(--gb) 0%, color-mix(in oklab, var(--gd) 80%, transparent) 46%, transparent 70%);
+  opacity: 0.8;
+  animation-name: pg-drift-b;
+  animation-duration: 23s;
+}
+/* Petite forme lumineuse (accent) */
+.pg-blob-3 {
+  width: max(16%, 9rem);
+  right: 30%;
+  bottom: 14%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in oklab, var(--ga) 85%, white 15%) 0%, color-mix(in oklab, var(--ga) 55%, var(--gb)) 32%, transparent 70%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation-name: pg-drift-c;
+  animation-duration: 15s;
+}
+/* Forme discrète côté texte (bas gauche) */
+.pg-blob-4 {
+  width: max(30%, 16rem);
+  left: -10%;
+  bottom: -22%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--gd) 90%, var(--gb)) 0%, transparent 68%);
+  opacity: 0.7;
+  animation-name: pg-drift-d;
+  animation-duration: 27s;
+}
+
+@keyframes pg-drift-a {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 46% 54% 58% 42% / 44% 40% 60% 56%; }
+  50% { transform: translate3d(-4%, -3%, 0) rotate(14deg) scale(1.04); border-radius: 58% 42% 46% 54% / 52% 58% 42% 48%; }
+  100% { transform: translate3d(-7%, 2%, 0) rotate(26deg) scale(0.98); border-radius: 40% 60% 52% 48% / 60% 44% 56% 40%; }
+}
+@keyframes pg-drift-b {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 52% 48% 40% 60% / 46% 56% 44% 54%; }
+  100% { transform: translate3d(6%, 8%, 0) rotate(-22deg) scale(1.08); border-radius: 42% 58% 60% 40% / 58% 42% 58% 42%; }
+}
+@keyframes pg-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1); border-radius: 50% 50% 44% 56% / 52% 46% 54% 48%; }
+  50% { transform: translate3d(18%, -22%, 0) scale(1.12); }
+  100% { transform: translate3d(-14%, -8%, 0) scale(0.92); border-radius: 58% 42% 56% 44% / 44% 58% 42% 56%; }
+}
+@keyframes pg-drift-d {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(10%, -6%, 0) rotate(30deg); }
+}
+
+.project-gradient.is-still .pg-blob {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-blob {
+    animation: none !important;
+  }
+}
+/* Couches masquées (accueil, cartes non survolées) : on suspend l'animation. */
+.project-gradient[data-paused="true"] .pg-blob {
+  animation-play-state: paused;
 }

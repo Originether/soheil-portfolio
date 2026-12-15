@@ -130,9 +130,9 @@ export function ContactForm() {
               />
             </motion.svg>
             <div>
-              <h2 className="text-display-sm">Message envoyé</h2>
+              <h2 className="text-display-sm">Message sent</h2>
               <p className="mt-3 max-w-md text-fg-muted">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Merci, je vous réponds rapidement.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Thank you, I&rsquo;ll get back to you shortly.
               </p>
             </div>
             <button
@@ -140,7 +140,7 @@ export function ContactForm() {
               onClick={() => setStatus("idle")}
               className="inline-flex min-h-12 items-center rounded-full border border-line-strong px-6 text-sm hover:bg-fg hover:text-bg"
             >
-              Envoyer un autre message
+              Send another message
             </button>
           </motion.div>
         ) : (
@@ -155,13 +155,13 @@ export function ContactForm() {
             aria-busy={isSubmitting}
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id={id("name")} label="Nom" error={errors.name?.message}>
+              <Field id={id("name")} label="Name" error={errors.name?.message}>
                 <input
                   {...register("name")}
                   {...aria("name")}
                   type="text"
                   autoComplete="name"
-                  placeholder="Nom"
+                  placeholder="Name"
                   className={cn(fieldBase, border("name"))}
                 />
               </Field>
@@ -178,17 +178,17 @@ export function ContactForm() {
               </Field>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id={id("company")} label="Entreprise" optional error={errors.company?.message}>
+              <Field id={id("company")} label="Company" optional error={errors.company?.message}>
                 <input
                   {...register("company")}
                   {...aria("company")}
                   type="text"
                   autoComplete="organization"
-                  placeholder="Entreprise"
+                  placeholder="Company"
                   className={cn(fieldBase, border("company"))}
                 />
               </Field>
-              <Field id={id("subject")} label="Objet" error={errors.subject?.message}>
+              <Field id={id("subject")} label="Subject" error={errors.subject?.message}>
                 <select
                   {...register("subject")}
                   {...aria("subject")}
@@ -196,7 +196,7 @@ export function ContactForm() {
                   className={cn(fieldBase, "appearance-none pr-10", border("subject"))}
                 >
                   <option value="" disabled>
-                    Sélectionnez…
+                    Select…
                   </option>
                   {SUBJECTS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -225,12 +225,12 @@ export function ContactForm() {
 
             {/* Honeypot anti-spam : masqué aux humains, rempli par les robots */}
             <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-              <label htmlFor={id("website")}>Site web (laisser vide)</label>
+              <label htmlFor={id("website")}>Website (leave empty)</label>
               <input {...register("website")} id={id("website")} type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <div className="flex flex-col-reverse items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-fg-subtle">* Champs obligatoires. Vos données ne servent qu&apos;à vous répondre.</p>
+              <p className="text-xs text-fg-subtle">* Required fields. Your details are only used to reply to you.</p>
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -246,7 +246,7 @@ export function ContactForm() {
                       exit={{ y: -14, opacity: 0 }}
                     >
                       <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
-                      Envoi en cours…
+                      Sending…
                     </motion.span>
                   ) : (
                     <motion.span
@@ -255,7 +255,7 @@ export function ContactForm() {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -14, opacity: 0 }}
                     >
-                      Envoyer le message
+                      Send message
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -263,7 +263,7 @@ export function ContactForm() {
             </div>
             {status === "error" && (
               <p role="alert" className="text-sm text-red-700 dark:text-red-400">
-                Une erreur est survenue lors de l&apos;envoi. Réessayez ou écrivez-moi directement par e-mail.
+                Something went wrong while sending. Please try again or email me directly.
               </p>
             )}
           </motion.form>

@@ -11,7 +11,7 @@ export type IntroBox = {
 export const introBoxes: IntroBox[] = [
   {
     id: "qui",
-    title: "Qui je suis",
+    title: "Who I am",
     lines: [
       "Soheil Sharshar, UX designer.",
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -20,7 +20,7 @@ export const introBoxes: IntroBox[] = [
   },
   {
     id: "cherche",
-    title: "Ce que je cherche",
+    title: "What I'm looking for",
     lines: [
       "Lorem ipsum dolor sit amet, consectetur adipiscing.",
       "Ut enim ad minim veniam, quis nostrud exercitation.",
@@ -28,9 +28,9 @@ export const introBoxes: IntroBox[] = [
   },
   {
     id: "jeu",
-    title: "Mon jeu de cartes",
+    title: "My deck of cards",
     lines: [
-      "Lorem ipsum dolor sit amet, chaque carte une compétence.",
+      "Lorem ipsum dolor sit amet, each card a skill.",
       "Duis aute irure dolor in reprehenderit in voluptate.",
     ],
   },
@@ -38,7 +38,7 @@ export const introBoxes: IntroBox[] = [
 
 export const introLabels = {
   overline: "Portfolio — Soheil Sharshar",
-  loading: "Chargement",
-  skip: "Passer l'intro",
-  progressLabel: "Chargement du portfolio",
+  loading: "Loading",
+  skip: "Skip intro",
+  progressLabel: "Loading the portfolio",
 };

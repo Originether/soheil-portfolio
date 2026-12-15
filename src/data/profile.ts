@@ -15,21 +15,28 @@ export const profile = {
   /** Texte d'introduction plus long (accueil). */
   intro:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Curabitur blandit tempus porttitor, vestibulum id ligula porta felis euismod semper. Donec ullamcorper nulla non metus auctor fringilla, maecenas faucibus mollis interdum.",
-  availability: "Lorem ipsum — disponible dès 2027",
-  email: "contact@soheil-sharshar.fr",
-  phone: "+33 6 00 00 00 00",
-  location: "Paris, France",
-  linkedin: { label: "linkedin.com/in/soheil-sharshar", url: "https://www.linkedin.com/in/soheil-sharshar" },
+  availability: "Lorem ipsum — available from 2027",
+  email: "sharsharsoheil09@gmail.com",
+  /** Affiché tel quel ; `phoneHref` sert au lien tel: (format international). */
+  phone: "+33 6 08 03 97 44",
+  phoneHref: "tel:+33608039744",
+  /** Adresse postale (une ligne par élément). */
+  address: ["738 avenue de Dunkerque", "59160 Lomme, France"],
+  location: "Lomme (Lille), France",
+  linkedin: {
+    label: "linkedin.com/in/soheil-sharshar",
+    url: "https://www.linkedin.com/in/soheil-sharshar-4a8132172/",
+  },
   /** Lien vers le CV : déposez le PDF dans /public/media/cv-soheil-sharshar.pdf */
-  cv: { label: "Télécharger le CV (PDF)", url: "/media/cv-soheil-sharshar.pdf", ready: false },
+  cv: { label: "Download CV (PDF)", url: "/media/cv-soheil-sharshar.pdf", ready: false },
   footerNote:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.",
   copyrightYear: 2026,
 
   /** Médias d'illustration du hero d'accueil (vidéos 16:9). */
   heroMedia: [
-    { type: "video", src: "/media/home/showreel-01.mp4", alt: "Showreel — extrait 1", ratio: "16/9", label: "Vidéo — 16:9" },
-    { type: "video", src: "/media/home/showreel-02.mp4", alt: "Showreel — extrait 2", ratio: "16/9", label: "Vidéo — 16:9" },
+    { type: "video", src: "/media/home/showreel-01.mp4", alt: "Showreel — excerpt 1", ratio: "16/9", label: "Video — 16:9" },
+    { type: "video", src: "/media/home/showreel-02.mp4", alt: "Showreel — excerpt 2", ratio: "16/9", label: "Video — 16:9" },
   ] satisfies Media[],
 
   about: {
@@ -39,7 +46,7 @@ export const profile = {
     portrait: {
       type: "photo",
       src: "/media/about/portrait.jpg",
-      alt: "Portrait de Soheil Sharshar",
+      alt: "Portrait of Soheil Sharshar",
       ratio: "4/5",
       label: "Photo — portrait",
     } satisfies Media,
@@ -53,42 +60,42 @@ export const skills: Skill[] = [
   {
     title: "UX Research",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui, cras justo odio dapibus ac facilisis in, egestas eget quam. Nulla vitae elit libero, a pharetra augue.",
-    media: { type: "photo", src: "/media/about/ux-research.jpg", alt: "Atelier de recherche utilisateur", ratio: "4/3", label: "Photo" },
+    media: { type: "photo", src: "/media/about/ux-research.jpg", alt: "User research workshop", ratio: "4/3", label: "Photo" },
   },
   {
-    title: "Entretiens & tests utilisateurs",
+    title: "Interviews & user testing",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet.",
-    media: { type: "video", src: "/media/about/user-testing.mp4", alt: "Session de test utilisateur", ratio: "16/9", label: "Vidéo — 16:9" },
+    media: { type: "video", src: "/media/about/user-testing.mp4", alt: "User testing session", ratio: "16/9", label: "Video — 16:9" },
   },
   {
-    title: "Architecture de l'information",
+    title: "Information architecture",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam, pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis.",
-    media: { type: "image", src: "/media/about/information-architecture.png", alt: "Arborescence d'un service", ratio: "1/1", label: "Image" },
+    media: { type: "image", src: "/media/about/information-architecture.png", alt: "Sitemap of a service", ratio: "1/1", label: "Image" },
   },
   {
-    title: "Wireframing & prototypage",
+    title: "Wireframing & prototyping",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
-    media: { type: "video", src: "/media/about/prototyping.mp4", alt: "Prototype interactif", ratio: "4/5", label: "Vidéo — 4:5" },
+    media: { type: "video", src: "/media/about/prototyping.mp4", alt: "Interactive prototype", ratio: "4/5", label: "Video — 4:5" },
   },
   {
     title: "UI Design & design systems",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Integer posuere erat a ante.",
-    media: { type: "render", src: "/media/about/design-system.png", alt: "Composants d'un design system", ratio: "16/10", label: "Rendu" },
+    media: { type: "render", src: "/media/about/design-system.png", alt: "Design system components", ratio: "16/10", label: "Render" },
   },
   {
-    title: "Design fiction & prospective",
+    title: "Design fiction & foresight",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Curabitur blandit tempus porttitor, nullam id dolor id nibh.",
-    media: { type: "render", src: "/media/about/design-fiction.png", alt: "Objet de design fiction", ratio: "3/4", label: "Rendu 3D" },
+    media: { type: "render", src: "/media/about/design-fiction.png", alt: "Design fiction object", ratio: "3/4", label: "3D render" },
   },
   {
-    title: "Facilitation d'ateliers",
+    title: "Workshop facilitation",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Donec id elit non mi porta gravida at eget metus.",
-    media: { type: "photo", src: "/media/about/workshop.jpg", alt: "Atelier de co-conception", ratio: "3/2", label: "Photo" },
+    media: { type: "photo", src: "/media/about/workshop.jpg", alt: "Co-design workshop", ratio: "3/2", label: "Photo" },
   },
   {
-    title: "Product design / design industriel",
+    title: "Product & industrial design",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo. Praesent commodo cursus magna, vel scelerisque nisl.",
-    media: { type: "render", src: "/media/about/product-design.png", alt: "Rendu d'un objet industriel", ratio: "1/1", label: "Rendu 3D" },
+    media: { type: "render", src: "/media/about/product-design.png", alt: "Render of an industrial object", ratio: "1/1", label: "3D render" },
   },
 ];
 
@@ -116,14 +123,14 @@ export type TimelineItem = { period: string; title: string; place: string; text:
 export const timeline: TimelineItem[] = [
   {
     period: "2026",
-    title: "Stage UX designer",
+    title: "UX designer internship",
     place: "frog design — Lorem ipsum",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.",
   },
   {
     period: "2024 — 2026",
     title: "Master Lorem ipsum",
-    place: "École de design — Lorem",
+    place: "School of design — Lorem",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam, pellentesque ornare.",
   },
   {
@@ -134,8 +141,8 @@ export const timeline: TimelineItem[] = [
   },
   {
     period: "2020 — 2023",
-    title: "Licence Lorem ipsum",
-    place: "Université — Consectetur",
+    title: "Bachelor Lorem ipsum",
+    place: "University — Consectetur",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.",
   },
 ];

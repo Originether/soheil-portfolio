@@ -49,7 +49,7 @@ export function Header() {
         href="#contenu"
         className="fixed left-4 top-4 z-[120] -translate-y-24 rounded-full bg-fg px-5 py-3 text-sm text-bg transition-transform focus:translate-y-0"
       >
-        Aller au contenu
+        Skip to content
       </a>
       <motion.header
         className="fixed inset-x-0 top-0 z-50 pt-3 md:pt-4"
@@ -59,12 +59,12 @@ export function Header() {
       >
         <div className="container-x">
           <nav
-            aria-label="Navigation principale"
+            aria-label="Main navigation"
             className="flex h-14 items-center justify-between gap-4 rounded-full border border-line bg-glass pl-4 pr-2 backdrop-blur-xl md:h-16 md:pl-6"
           >
             <TLink
               href="/"
-              aria-label={`${profile.name} — accueil`}
+              aria-label={`${profile.name} — home`}
               className="flex min-h-11 items-center gap-3 text-fg"
               onClick={() => open && close()}
             >
@@ -108,7 +108,7 @@ export function Header() {
                 aria-controls="menu-mobile"
                 onClick={() => toggleMenu(!open)}
               >
-                <span>{open ? "Fermer" : "Menu"}</span>
+                <span>{open ? "Close" : "Menu"}</span>
                 <span className="relative block h-3 w-5" aria-hidden>
                   <span
                     className={cn(
@@ -174,11 +174,12 @@ export function Header() {
                 exit={{ opacity: 0 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-eyebrow text-fg-subtle">Thème</span>
+                  <span className="text-eyebrow text-fg-subtle">Theme</span>
                   <ThemeToggle />
                 </div>
                 <div className="flex flex-col gap-1 text-sm text-fg-muted">
                   <a className="min-h-11 py-2" href={`mailto:${profile.email}`}>{profile.email}</a>
+                  <a className="min-h-11 py-2" href={profile.phoneHref}>{profile.phone}</a>
                   <a className="min-h-11 py-2" href={profile.linkedin.url} target="_blank" rel="noreferrer">
                     LinkedIn ↗
                   </a>

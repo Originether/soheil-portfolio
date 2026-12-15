@@ -5,7 +5,7 @@ import { Reveal, RevealLine } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contacter Soheil Sharshar, UX designer : opportunités, freelance, collaborations.",
+  description: "Get in touch with Soheil Sharshar, UX designer: opportunities, freelance, collaborations.",
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact — Soheil Sharshar", url: "/contact" },
 };
@@ -17,9 +17,9 @@ export default function ContactPage() {
         <div className="lg:col-span-5">
           <p className="text-eyebrow text-fg-subtle">Contact</p>
           <h1 className="text-display-xl mt-5">
-            <RevealLine>Parlons</RevealLine>
+            <RevealLine>Let&rsquo;s talk</RevealLine>
             <RevealLine delay={0.08} className="text-fg-muted">
-              de votre projet
+              about your project
             </RevealLine>
           </h1>
           <Reveal delay={0.2}>
@@ -30,7 +30,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
         <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10" delay={0.15}>
-          <h2 className="sr-only">Formulaire de contact</h2>
+          <h2 className="sr-only">Contact form</h2>
           <ContactForm />
         </Reveal>
       </div>

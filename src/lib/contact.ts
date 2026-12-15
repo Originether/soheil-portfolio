@@ -1,34 +1,34 @@
 import { z } from "zod";
 
 export const SUBJECTS = [
-  { value: "opportunite", label: "Opportunité" },
+  { value: "opportunity", label: "Opportunity" },
   { value: "freelance", label: "Freelance" },
   { value: "collaboration", label: "Collaboration" },
-  { value: "autre", label: "Autre" },
+  { value: "other", label: "Other" },
 ] as const;
 
 type SubjectValue = (typeof SUBJECTS)[number]["value"];
 const subjectValues = SUBJECTS.map((s) => s.value) as [SubjectValue, ...SubjectValue[]];
 
-/** Schéma de validation du formulaire (messages en français). */
+/** Schéma de validation du formulaire (messages en anglais). */
 export const contactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { error: "Indiquez votre nom (2 caractères minimum)." })
-    .max(80, { error: "Votre nom est trop long (80 caractères maximum)." }),
+    .min(2, { error: "Please enter your name (at least 2 characters)." })
+    .max(80, { error: "Your name is too long (80 characters max)." }),
   email: z
     .string()
     .trim()
-    .min(1, { error: "Indiquez votre adresse e-mail." })
-    .pipe(z.email({ error: "Cette adresse e-mail ne semble pas valide." })),
-  company: z.string().trim().max(120, { error: "120 caractères maximum." }).optional(),
-  subject: z.enum(subjectValues, { error: "Choisissez l'objet de votre message." }),
+    .min(1, { error: "Please enter your email address." })
+    .pipe(z.email({ error: "This email address doesn't look valid." })),
+  company: z.string().trim().max(120, { error: "120 characters max." }).optional(),
+  subject: z.enum(subjectValues, { error: "Please choose a subject." }),
   message: z
     .string()
     .trim()
-    .min(20, { error: "Votre message doit contenir au moins 20 caractères." })
-    .max(3000, { error: "Votre message est trop long (3000 caractères maximum)." }),
+    .min(20, { error: "Your message must be at least 20 characters long." })
+    .max(3000, { error: "Your message is too long (3,000 characters max)." }),
   /** Honeypot anti-spam : doit rester vide (champ invisible pour les humains). */
   website: z.string().max(0).optional(),
 });

@@ -11,7 +11,7 @@ export function Footer() {
           <LogoMark className="h-8 w-auto" />
           <p className="mt-6 max-w-sm text-fg-muted">{profile.footerNote}</p>
         </div>
-        <nav aria-label="Pied de page" className="md:col-span-3">
+        <nav aria-label="Footer" className="md:col-span-3">
           <p className="text-eyebrow text-fg-subtle">Navigation</p>
           <ul className="mt-4 flex flex-col">
             {navItems.map((n) => (
@@ -36,13 +36,26 @@ export function Footer() {
                 LinkedIn ↗
               </a>
             </li>
-            <li className="inline-flex min-h-11 items-center text-fg-muted">{profile.location}</li>
+            <li>
+              <a className="inline-flex min-h-11 items-center hover:underline" href={profile.phoneHref}>
+                {profile.phone}
+              </a>
+            </li>
+            <li className="pt-2 text-fg-muted">
+              <address className="not-italic">
+                {profile.address.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </address>
+            </li>
           </ul>
         </div>
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t border-line py-6 text-xs text-fg-subtle sm:flex-row">
-        <p>© {profile.copyrightYear} {profile.name}. Tous droits réservés.</p>
-        <p>Conçu &amp; développé avec soin — Lorem ipsum dolor sit amet.</p>
+        <p>© {profile.copyrightYear} {profile.name}. All rights reserved.</p>
+        <p>Designed &amp; built with care — Lorem ipsum dolor sit amet.</p>
       </div>
     </footer>
   );

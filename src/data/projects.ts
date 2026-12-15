@@ -95,7 +95,7 @@ const limbo = m("limbo");
 const LIMBO: Project = {
   slug: "limbo",
   title: "Limbo",
-  subtitle: "Application pour la plongée en apnée",
+  subtitle: "An app for freediving",
   year: "2025",
   color: { base: "#0E2A47", deep: "#081A2E", accent: "#5FB4F0", onColor: "#F2F7FC" },
   logo: "limbo",
@@ -109,8 +109,8 @@ const LIMBO: Project = {
     "Donec ullamcorper nulla non metus auctor fringilla.",
     "Maecenas faucibus mollis interdum, sed posuere consectetur.",
   ],
-  meta: { role: "UX / UI designer", duration: "12 semaines", tools: ["Figma", "Protopie", "Dovetail"] },
-  heroMedia: { type: "video", src: limbo("hero.mp4"), alt: "Plongeur en apnée — ambiance", ratio: "16/9", label: "Vidéo mood — 16:9" },
+  meta: { role: "UX / UI designer", duration: "12 weeks", tools: ["Figma", "Protopie", "Dovetail"] },
+  heroMedia: { type: "video", src: limbo("hero.mp4"), alt: "Freediver — mood", ratio: "16/9", label: "Mood video — 16:9" },
   context:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Donec id elit non mi porta gravida at eget metus. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Vestibulum id ligula porta felis euismod semper.",
   objectives: [
@@ -129,40 +129,40 @@ const LIMBO: Project = {
   workBlocks: [
     {
       type: "text",
-      title: "Recherche",
+      title: "Research",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis. Donec sed odio dui. Maecenas sed diam eget risus varius blandit sit amet non magna. Cum sociis natoque penatibus et magnis dis parturient montes.",
     },
     {
       type: "text-image",
-      title: "Parcours utilisateur",
+      title: "User journey",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
-      media: { type: "image", src: limbo("journey.png"), alt: "Carte du parcours utilisateur", ratio: "4/3", label: "Image — 4:3" },
+      media: { type: "image", src: limbo("journey.png"), alt: "User journey map", ratio: "4/3", label: "Image — 4:3" },
     },
     {
       type: "text-image",
-      title: "Prototypage",
+      title: "Prototyping",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Etiam porta sem malesuada magna mollis euismod. Donec ullamcorper nulla non metus auctor fringilla.",
-      media: { type: "video", src: limbo("prototype.mp4"), alt: "Prototype interactif de l'application", ratio: "4/5", label: "Vidéo — 4:5" },
+      media: { type: "video", src: limbo("prototype.mp4"), alt: "Interactive prototype of the app", ratio: "4/5", label: "Video — 4:5" },
     },
     {
       type: "video",
-      media: { type: "video", src: limbo("walkthrough.mp4"), alt: "Démonstration de l'application", ratio: "16/9", label: "Vidéo — 16:9" },
+      media: { type: "video", src: limbo("walkthrough.mp4"), alt: "App walkthrough", ratio: "16/9", label: "Video — 16:9" },
       caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     },
     {
       type: "gallery",
-      title: "Écrans clés",
+      title: "Key screens",
       items: [
-        { type: "image", src: limbo("screen-01.png"), alt: "Écran d'accueil", ratio: "9/16", label: "Écran" },
-        { type: "image", src: limbo("screen-02.png"), alt: "Écran de respiration", ratio: "9/16", label: "Écran" },
-        { type: "image", src: limbo("screen-03.png"), alt: "Écran de suivi de plongée", ratio: "9/16", label: "Écran" },
+        { type: "image", src: limbo("screen-01.png"), alt: "Home screen", ratio: "9/16", label: "Screen" },
+        { type: "image", src: limbo("screen-02.png"), alt: "Breathing screen", ratio: "9/16", label: "Screen" },
+        { type: "image", src: limbo("screen-03.png"), alt: "Dive tracking screen", ratio: "9/16", label: "Screen" },
       ],
     },
   ],
   renders: [
-    { type: "render", src: limbo("render-01.png"), alt: "Rendu final 1", ratio: "16/10", label: "Rendu final" },
-    { type: "render", src: limbo("render-02.png"), alt: "Rendu final 2", ratio: "4/5", label: "Rendu final" },
-    { type: "render", src: limbo("render-03.png"), alt: "Rendu final 3", ratio: "4/5", label: "Rendu final" },
+    { type: "render", src: limbo("render-01.png"), alt: "Final render 1", ratio: "16/10", label: "Final render" },
+    { type: "render", src: limbo("render-02.png"), alt: "Final render 2", ratio: "4/5", label: "Final render" },
+    { type: "render", src: limbo("render-03.png"), alt: "Final render 3", ratio: "4/5", label: "Final render" },
   ],
   conclusion:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula.",
@@ -181,7 +181,7 @@ const duo = m("duo-play");
 const DUO_PLAY: Project = {
   slug: "duo-play",
   title: "Duo Play",
-  subtitle: "Une toute nouvelle table de ping-pong",
+  subtitle: "A brand-new ping-pong table",
   year: "2025",
   // Base légèrement assombrie (#8C6A12 → #836312) pour garantir le contraste AA du texte clair.
   color: { base: "#836312", deep: "#5A4309", accent: "#F7CE5B", onColor: "#FFF8E6" },
@@ -196,8 +196,8 @@ const DUO_PLAY: Project = {
     "Nulla vitae elit libero, a pharetra augue mollis.",
     "Aenean eu leo quam, pellentesque ornare sem lacinia.",
   ],
-  meta: { role: "Product designer", duration: "16 semaines", tools: ["Rhino", "KeyShot", "Figma"] },
-  heroMedia: { type: "video", src: duo("hero.mp4"), alt: "Partie de ping-pong — ambiance", ratio: "16/9", label: "Vidéo mood — 16:9" },
+  meta: { role: "Product designer", duration: "16 weeks", tools: ["Rhino", "KeyShot", "Figma"] },
+  heroMedia: { type: "video", src: duo("hero.mp4"), alt: "Ping-pong game — mood", ratio: "16/9", label: "Mood video — 16:9" },
   context:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Cras mattis consectetur purus sit amet fermentum.",
   objectives: [
@@ -217,39 +217,39 @@ const DUO_PLAY: Project = {
       type: "text-image",
       title: "Observation",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.",
-      media: { type: "photo", src: duo("observation.jpg"), alt: "Observation de joueurs", ratio: "3/2", label: "Photo — 3:2" },
+      media: { type: "photo", src: duo("observation.jpg"), alt: "Observing players", ratio: "3/2", label: "Photo — 3:2" },
     },
     {
       type: "gallery",
-      title: "Croquis & maquettes",
+      title: "Sketches & mock-ups",
       items: [
-        { type: "image", src: duo("sketch-01.jpg"), alt: "Croquis 1", ratio: "1/1", label: "Croquis" },
-        { type: "image", src: duo("sketch-02.jpg"), alt: "Croquis 2", ratio: "1/1", label: "Croquis" },
-        { type: "photo", src: duo("mockup-01.jpg"), alt: "Maquette volume", ratio: "1/1", label: "Photo" },
-        { type: "photo", src: duo("mockup-02.jpg"), alt: "Maquette échelle 1", ratio: "1/1", label: "Photo" },
+        { type: "image", src: duo("sketch-01.jpg"), alt: "Sketch 1", ratio: "1/1", label: "Sketch" },
+        { type: "image", src: duo("sketch-02.jpg"), alt: "Sketch 2", ratio: "1/1", label: "Sketch" },
+        { type: "photo", src: duo("mockup-01.jpg"), alt: "Volume mock-up", ratio: "1/1", label: "Photo" },
+        { type: "photo", src: duo("mockup-02.jpg"), alt: "Full-scale mock-up", ratio: "1/1", label: "Photo" },
       ],
     },
     {
       type: "text",
-      title: "Itérations",
+      title: "Iterations",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Maecenas faucibus mollis interdum.",
     },
     {
       type: "text-image",
-      title: "Tests d'usage",
+      title: "Usability tests",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus.",
-      media: { type: "video", src: duo("test.mp4"), alt: "Test d'usage du prototype", ratio: "16/9", label: "Vidéo — 16:9" },
+      media: { type: "video", src: duo("test.mp4"), alt: "Usability test of the prototype", ratio: "16/9", label: "Video — 16:9" },
     },
     {
       type: "image",
-      media: { type: "render", src: duo("exploded.png"), alt: "Vue éclatée de la table", ratio: "21/9", label: "Rendu 3D — 21:9" },
+      media: { type: "render", src: duo("exploded.png"), alt: "Exploded view of the table", ratio: "21/9", label: "3D render — 21:9" },
       caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     },
   ],
   renders: [
-    { type: "render", src: duo("render-01.png"), alt: "Rendu final 1", ratio: "16/10", label: "Rendu 3D" },
-    { type: "render", src: duo("render-02.png"), alt: "Rendu final 2", ratio: "4/5", label: "Rendu 3D" },
-    { type: "render", src: duo("render-03.png"), alt: "Rendu final 3", ratio: "4/5", label: "Rendu 3D" },
+    { type: "render", src: duo("render-01.png"), alt: "Final render 1", ratio: "16/10", label: "3D render" },
+    { type: "render", src: duo("render-02.png"), alt: "Final render 2", ratio: "4/5", label: "3D render" },
+    { type: "render", src: duo("render-03.png"), alt: "Final render 3", ratio: "4/5", label: "3D render" },
   ],
   conclusion:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue. Sed posuere consectetur est at lobortis. Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo.",
@@ -267,7 +267,7 @@ const cyb = m("cyberpunk");
 const CYBERPUNK: Project = {
   slug: "cyberpunk",
   title: "Cyberpunk",
-  subtitle: "Projet de design fiction",
+  subtitle: "A design fiction project",
   year: "2024",
   color: { base: "#6E1220", deep: "#43091A", accent: "#FF5C77", onColor: "#FFF0F2" },
   logo: "cyberpunk",
@@ -281,8 +281,8 @@ const CYBERPUNK: Project = {
     "Morbi leo risus, porta ac consectetur ac vestibulum.",
     "Praesent commodo cursus magna, vel scelerisque nisl.",
   ],
-  meta: { role: "Designer fiction", duration: "8 semaines", tools: ["Blender", "After Effects", "Figma"] },
-  heroMedia: { type: "video", src: cyb("hero.mp4"), alt: "Ville néon — ambiance", ratio: "16/9", label: "Vidéo mood — 16:9" },
+  meta: { role: "Design fiction designer", duration: "8 weeks", tools: ["Blender", "After Effects", "Figma"] },
+  heroMedia: { type: "video", src: cyb("hero.mp4"), alt: "Neon city — mood", ratio: "16/9", label: "Mood video — 16:9" },
   context:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Nullam id dolor id nibh ultricies vehicula ut id elit. Curabitur blandit tempus porttitor.",
   objectives: [
@@ -301,34 +301,34 @@ const CYBERPUNK: Project = {
   workBlocks: [
     {
       type: "text",
-      title: "Scénario prospectif",
+      title: "Speculative scenario",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.",
     },
     {
       type: "video",
-      media: { type: "video", src: cyb("film.mp4"), alt: "Court-métrage de design fiction", ratio: "21/9", label: "Vidéo — 21:9" },
+      media: { type: "video", src: cyb("film.mp4"), alt: "Design fiction short film", ratio: "21/9", label: "Video — 21:9" },
       caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     },
     {
       type: "text-image",
-      title: "Objets diégétiques",
+      title: "Diegetic objects",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec ullamcorper nulla non metus auctor fringilla.",
-      media: { type: "render", src: cyb("prop.png"), alt: "Objet fictionnel", ratio: "1/1", label: "Rendu 3D — 1:1" },
+      media: { type: "render", src: cyb("prop.png"), alt: "Fictional object", ratio: "1/1", label: "3D render — 1:1" },
     },
     {
       type: "gallery",
-      title: "Univers visuel",
+      title: "Visual world",
       items: [
-        { type: "render", src: cyb("world-01.png"), alt: "Univers 1", ratio: "3/4", label: "Rendu" },
-        { type: "render", src: cyb("world-02.png"), alt: "Univers 2", ratio: "3/4", label: "Rendu" },
-        { type: "render", src: cyb("world-03.png"), alt: "Univers 3", ratio: "3/4", label: "Rendu" },
+        { type: "render", src: cyb("world-01.png"), alt: "World 1", ratio: "3/4", label: "Render" },
+        { type: "render", src: cyb("world-02.png"), alt: "World 2", ratio: "3/4", label: "Render" },
+        { type: "render", src: cyb("world-03.png"), alt: "World 3", ratio: "3/4", label: "Render" },
       ],
     },
   ],
   renders: [
-    { type: "render", src: cyb("render-01.png"), alt: "Rendu final 1", ratio: "16/10", label: "Rendu final" },
-    { type: "render", src: cyb("render-02.png"), alt: "Rendu final 2", ratio: "4/5", label: "Rendu final" },
-    { type: "render", src: cyb("render-03.png"), alt: "Rendu final 3", ratio: "4/5", label: "Rendu final" },
+    { type: "render", src: cyb("render-01.png"), alt: "Final render 1", ratio: "16/10", label: "Final render" },
+    { type: "render", src: cyb("render-02.png"), alt: "Final render 2", ratio: "4/5", label: "Final render" },
+    { type: "render", src: cyb("render-03.png"), alt: "Final render 3", ratio: "4/5", label: "Final render" },
   ],
   conclusion:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Vestibulum id ligula porta felis euismod semper. Etiam porta sem malesuada magna mollis euismod.",
@@ -348,7 +348,7 @@ const prp = m("prp");
 const PRP: Project = {
   slug: "prp",
   title: "PRP",
-  subtitle: "Projet de recherche personnel (équivalent d'un mémoire)",
+  subtitle: "Personal research project (master's thesis equivalent)",
   year: "2026",
   color: { base: "#1B4332", deep: "#0E2A1F", accent: "#6FD3A0", onColor: "#EEF8F2" },
   logo: "prp",
@@ -362,8 +362,8 @@ const PRP: Project = {
     "Cum sociis natoque penatibus et magnis dis parturient.",
     "Etiam porta sem malesuada magna mollis euismod.",
   ],
-  meta: { role: "Chercheur UX", duration: "1 an", tools: ["Dovetail", "Miro", "Notion"] },
-  heroMedia: { type: "video", src: prp("hero.mp4"), alt: "Recherche — ambiance", ratio: "16/9", label: "Vidéo mood — 16:9" },
+  meta: { role: "UX researcher", duration: "1 year", tools: ["Dovetail", "Miro", "Notion"] },
+  heroMedia: { type: "video", src: prp("hero.mp4"), alt: "Research — mood", ratio: "16/9", label: "Mood video — 16:9" },
   context:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Donec id elit non mi porta gravida at eget metus. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in.",
   objectives: [
@@ -374,38 +374,38 @@ const PRP: Project = {
   role:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
   stats: [
-    { value: "00", label: "Entretiens" },
+    { value: "00", label: "Interviews" },
     { value: "000", label: "Lorem ipsum" },
     { value: "0", label: "Dolor sit" },
   ],
   workBlocks: [
     {
       type: "text",
-      title: "Problématique",
+      title: "Research question",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper.",
     },
     {
       type: "text-image",
-      title: "Méthodologie",
+      title: "Methodology",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis.",
-      media: { type: "image", src: prp("method.png"), alt: "Schéma méthodologique", ratio: "4/3", label: "Image — 4:3" },
+      media: { type: "image", src: prp("method.png"), alt: "Methodology diagram", ratio: "4/3", label: "Image — 4:3" },
     },
     {
       type: "text-image",
-      title: "Analyse",
+      title: "Analysis",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id dolor id nibh ultricies vehicula ut id elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.",
-      media: { type: "image", src: prp("affinity.png"), alt: "Diagramme d'affinités", ratio: "16/10", label: "Image — 16:10" },
+      media: { type: "image", src: prp("affinity.png"), alt: "Affinity diagram", ratio: "16/10", label: "Image — 16:10" },
     },
     {
       type: "image",
-      media: { type: "image", src: prp("framework.png"), alt: "Cadre conceptuel", ratio: "21/9", label: "Image — 21:9" },
+      media: { type: "image", src: prp("framework.png"), alt: "Conceptual framework", ratio: "21/9", label: "Image — 21:9" },
       caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     },
   ],
   renders: [
-    { type: "render", src: prp("render-01.png"), alt: "Livrable final 1", ratio: "16/10", label: "Livrable" },
-    { type: "image", src: prp("render-02.png"), alt: "Livrable final 2", ratio: "4/5", label: "Livrable" },
-    { type: "image", src: prp("render-03.png"), alt: "Livrable final 3", ratio: "4/5", label: "Livrable" },
+    { type: "render", src: prp("render-01.png"), alt: "Final deliverable 1", ratio: "16/10", label: "Deliverable" },
+    { type: "image", src: prp("render-02.png"), alt: "Final deliverable 2", ratio: "4/5", label: "Deliverable" },
+    { type: "image", src: prp("render-03.png"), alt: "Final deliverable 3", ratio: "4/5", label: "Deliverable" },
   ],
   conclusion:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum. Donec sed odio dui. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Curabitur blandit tempus porttitor.",
@@ -424,7 +424,7 @@ const frog = m("frog");
 const FROG: Project = {
   slug: "frog",
   title: "frog design",
-  subtitle: "Stage d'UX designer",
+  subtitle: "UX designer internship",
   year: "2026",
   color: { base: "#3B1F5C", deep: "#231138", accent: "#B794F4", onColor: "#F5F0FC" },
   logo: "frog",
@@ -438,8 +438,8 @@ const FROG: Project = {
     "Maecenas faucibus mollis interdum, morbi leo risus.",
     "Integer posuere erat a ante venenatis dapibus.",
   ],
-  meta: { role: "UX designer (stage)", duration: "6 mois", tools: ["Figma", "FigJam", "Maze"] },
-  heroMedia: { type: "video", src: frog("hero.mp4"), alt: "Studio — ambiance", ratio: "16/9", label: "Vidéo mood — 16:9" },
+  meta: { role: "UX designer (intern)", duration: "6 months", tools: ["Figma", "FigJam", "Maze"] },
+  heroMedia: { type: "video", src: frog("hero.mp4"), alt: "Studio — mood", ratio: "16/9", label: "Mood video — 16:9" },
   context:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.",
   objectives: [
@@ -457,34 +457,34 @@ const FROG: Project = {
   workBlocks: [
     {
       type: "text-image",
-      title: "Ateliers",
+      title: "Workshops",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Nulla vitae elit libero, a pharetra augue. Maecenas sed diam eget risus varius blandit.",
-      media: { type: "photo", src: frog("workshop.jpg"), alt: "Atelier en studio", ratio: "3/2", label: "Photo — 3:2" },
+      media: { type: "photo", src: frog("workshop.jpg"), alt: "Studio workshop", ratio: "3/2", label: "Photo — 3:2" },
     },
     {
       type: "text",
-      title: "Synthèse",
+      title: "Synthesis",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.",
     },
     {
       type: "gallery",
-      title: "Livrables",
+      title: "Deliverables",
       items: [
-        { type: "image", src: frog("deliverable-01.png"), alt: "Livrable 1", ratio: "4/3", label: "Image" },
-        { type: "image", src: frog("deliverable-02.png"), alt: "Livrable 2", ratio: "4/3", label: "Image" },
+        { type: "image", src: frog("deliverable-01.png"), alt: "Deliverable 1", ratio: "4/3", label: "Image" },
+        { type: "image", src: frog("deliverable-02.png"), alt: "Deliverable 2", ratio: "4/3", label: "Image" },
       ],
     },
     {
       type: "text-image",
       title: "Prototype",
       text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id elit non mi porta gravida at eget metus. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.",
-      media: { type: "video", src: frog("prototype.mp4"), alt: "Prototype haute fidélité", ratio: "16/9", label: "Vidéo — 16:9" },
+      media: { type: "video", src: frog("prototype.mp4"), alt: "High-fidelity prototype", ratio: "16/9", label: "Video — 16:9" },
     },
   ],
   renders: [
-    { type: "render", src: frog("render-01.png"), alt: "Rendu final 1", ratio: "16/10", label: "Rendu final" },
-    { type: "image", src: frog("render-02.png"), alt: "Rendu final 2", ratio: "4/5", label: "Rendu final" },
-    { type: "image", src: frog("render-03.png"), alt: "Rendu final 3", ratio: "4/5", label: "Rendu final" },
+    { type: "render", src: frog("render-01.png"), alt: "Final render 1", ratio: "16/10", label: "Final render" },
+    { type: "image", src: frog("render-02.png"), alt: "Final render 2", ratio: "4/5", label: "Final render" },
+    { type: "image", src: frog("render-03.png"), alt: "Final render 3", ratio: "4/5", label: "Final render" },
   ],
   conclusion:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Nullam quis risus eget urna mollis ornare vel eu leo. Sed posuere consectetur est at lobortis.",

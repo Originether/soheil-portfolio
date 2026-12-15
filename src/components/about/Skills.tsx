@@ -12,7 +12,7 @@ export function Skills() {
     <section aria-labelledby="competences" className="py-24 md:py-36">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <SectionTitle id="competences" eyebrow={`${skills.length} expertises`} title="Compétences" size="lg" className="lg:col-span-7" />
+          <SectionTitle id="competences" eyebrow={`${skills.length} areas of expertise`} title="Skills" size="lg" className="lg:col-span-7" />
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <p className="text-fg-muted">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue.

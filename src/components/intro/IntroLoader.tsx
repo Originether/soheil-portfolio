@@ -216,7 +216,7 @@ export function IntroLoader() {
             className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line px-4 text-sm text-fg-muted transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg disabled:opacity-0"
           >
             {introLabels.skip}
-            <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-subtle sm:inline">Échap</kbd>
+            <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-subtle sm:inline">Esc</kbd>
           </button>
         </div>
 

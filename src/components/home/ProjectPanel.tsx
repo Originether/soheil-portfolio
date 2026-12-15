@@ -2,6 +2,7 @@ import type { Project } from "@/data/projects";
 import { pad2 } from "@/lib/utils";
 import { LinkButton } from "@/components/ui/Button";
 import { LogoFallback } from "@/components/three/LogoFallback";
+import { ProjectGradient, projectGradientCss } from "@/components/ui/ProjectGradient";
 
 /** Ligne masquée animée par GSAP (reveal ligne par ligne). */
 function L({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -19,9 +20,11 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
   return (
     <article
       aria-labelledby={`panel-${p.slug}-title`}
-      className="project-panel relative flex min-h-svh items-center pinmode:absolute pinmode:inset-0 pinmode:min-h-0"
+      className="project-panel relative isolate flex min-h-svh items-center overflow-hidden pinmode:absolute pinmode:inset-0 pinmode:min-h-0"
       data-index={index}
     >
+      {/* Fond dégradé propre au panneau (mode empilé ; en mode épinglé, la scène gère les fonds) */}
+      <ProjectGradient color={p.color} shade="bottom" className="-z-10 pinmode:hidden" />
       <div className="container-x grid w-full gap-y-6 pb-16 pt-24 pinmode:py-0 lg:grid-cols-12 lg:gap-x-10">
         {/* Emplacement du logo 3D (ancre de la scène partagée) */}
         <div className="lg:order-2 lg:col-span-4 lg:col-start-8 xl:col-span-5 xl:col-start-8">
@@ -76,7 +79,7 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
 
           <div className="mt-7">
             <L>
-              <h4 className="text-eyebrow">Mes 3 enseignements</h4>
+              <h4 className="text-eyebrow">My 3 takeaways</h4>
             </L>
             <ol className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-4">
               {p.learnings.map((l, i) => (
@@ -96,11 +99,11 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
             <LinkButton
               href={`/work/${p.slug}`}
               variant="onColor"
-              transitionColor={p.color.base}
+              transitionColor={projectGradientCss(p.color)}
               transitionLabel={p.title}
-              aria-label={`Voir le projet ${p.title}`}
+              aria-label={`View the ${p.title} project`}
             >
-              Voir le projet
+              View project
             </LinkButton>
           </L>
         </div>

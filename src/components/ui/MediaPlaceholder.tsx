@@ -2,10 +2,10 @@ import type { MediaRatio, MediaType } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const TYPE_LABEL: Record<MediaType, string> = {
-  video: "Vidéo",
+  video: "Video",
   image: "Image",
   photo: "Photo",
-  render: "Rendu 3D",
+  render: "3D render",
 };
 
 function Icon({ type }: { type: MediaType }) {
@@ -67,7 +67,7 @@ export function MediaPlaceholder({ type, ratio = "16/9", label, alt, className }
   return (
     <div
       role="img"
-      aria-label={alt ? `${alt} (média à venir)` : `${text} (média à venir)`}
+      aria-label={alt ? `${alt} (media coming soon)` : `${text} (media coming soon)`}
       className={cn(
         "isolate overflow-hidden rounded-[inherit] text-[color:var(--p-on,var(--ph-ink))]",
         ratio === "fill" ? "absolute inset-0" : "relative w-full",

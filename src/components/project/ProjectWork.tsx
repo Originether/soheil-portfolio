@@ -76,7 +76,7 @@ export function ProjectWork({ project: p }: { project: Project }) {
   return (
     <section aria-labelledby="travaux" className="border-t border-line py-24 md:py-36">
       <div className="container-x">
-        <SectionTitle id="travaux" eyebrow="02 — Processus" title="Mes travaux" size="lg" />
+        <SectionTitle id="travaux" eyebrow="02 — Process" title="My work" size="lg" />
         <div className="mt-16 flex flex-col gap-24 md:mt-24 md:gap-36">
           {p.workBlocks.map((b, i) => {
             const flip = b.type === "text-image" && textImageCount++ % 2 === 1;

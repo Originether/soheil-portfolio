@@ -9,7 +9,7 @@ export function ProjectConclusion({ project: p }: { project: Project }) {
   return (
     <section aria-labelledby="conclusion" className="border-t border-line py-24 md:py-36">
       <div className="container-x">
-        <SectionTitle eyebrow="03 — Résultat" title="Rendus finaux" size="lg" />
+        <SectionTitle eyebrow="03 — Outcome" title="Final renders" size="lg" />
         <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
           {first && (
             <Reveal className="md:col-span-2">
@@ -31,7 +31,7 @@ export function ProjectConclusion({ project: p }: { project: Project }) {
         </div>
 
         <div className="mt-20 grid gap-10 border-t border-line pt-14 md:mt-28 lg:grid-cols-12">
-          <SectionTitle title="Mes apprentissages" size="sm" className="lg:col-span-4" />
+          <SectionTitle title="What I learned" size="sm" className="lg:col-span-4" />
           <ol className="lg:col-span-7 lg:col-start-6">
             {p.takeaways.map((t, i) => (
               <li key={i}>

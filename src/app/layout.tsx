@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Lato, Raleway } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import { themeInitScript } from "@/lib/theme";
@@ -10,21 +10,18 @@ import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/layout/Cursor";
 import { IntroLoader } from "@/components/intro/IntroLoader";
 
-const display = Bricolage_Grotesque({
+// Titres : Raleway (variable) — Textes : Lato.
+const display = Raleway({
   subsets: ["latin"],
   variable: "--font-display-face",
   display: "swap",
 });
-const body = Inter({
+const body = Lato({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-face",
-  display: "swap",
-  weight: ["400", "500"],
+  weight: ["300", "400", "700", "900"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -61,11 +58,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="fr"
+      lang="en"
       data-theme="dark"
       data-theme-mode="auto"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}
+      className={`${display.variable} ${body.variable} antialiased`}
     >
       <head>
         {/* Applique le thème (choix mémorisé ou heure locale) avant le premier rendu : aucun flash. */}

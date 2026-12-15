@@ -15,9 +15,9 @@ export function AboutHero() {
     <section ref={ref} aria-labelledby="about-title" className="container-x pt-32 md:pt-44">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="text-eyebrow text-fg-subtle">À propos</p>
+          <p className="text-eyebrow text-fg-subtle">About</p>
           <h1 id="about-title" className="text-display-xl mt-5">
-            {["UX Designer,", "chercheur", "& créatif"].map((l, i) => (
+            {["UX Designer,", "researcher", "& creative"].map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
                   className={i === 0 ? "block" : "block text-fg-muted"}
@@ -47,7 +47,7 @@ export function AboutHero() {
         >
           <Media media={profile.about.portrait} priority sizes="(min-width: 1024px) 33vw, 100vw" className="rounded-3xl" />
           <div className="absolute -bottom-10 -left-6 rounded-full border border-line bg-glass p-2 backdrop-blur-xl md:-left-10">
-            <Logo3D logo="ss" palette={SS_PALETTE} title="Monogramme SS en 3D" scrollTarget={ref} className="size-28 md:size-32" />
+            <Logo3D logo="ss" palette={SS_PALETTE} title="3D SS monogram" scrollTarget={ref} className="size-28 md:size-32" />
           </div>
         </motion.div>
       </div>

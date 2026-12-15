@@ -78,6 +78,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useTheme doit être utilisé dans <ThemeProvider>");
+  if (!ctx) throw new Error("useTheme must be used within <ThemeProvider>");
   return ctx;
 }

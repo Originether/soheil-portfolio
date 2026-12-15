@@ -8,6 +8,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useDeferredMount } from "@/hooks/useDeferredMount";
 import { cn, pad2 } from "@/lib/utils";
 import { TLink } from "@/components/layout/PageTransition";
+import { ProjectGradient, projectGradientCss } from "@/components/ui/ProjectGradient";
 import { LogoFallback } from "@/components/three/LogoFallback";
 import { Tag } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
@@ -32,9 +33,9 @@ function Card({ project: p, index, feature, showFallback }: { project: Project; 
     <TLink
       href={`/work/${p.slug}`}
       data-project
-      data-cursor="Ouvrir"
+      data-cursor="Open"
       expandFromSelf
-      transitionColor={p.color.base}
+      transitionColor={projectGradientCss(p.color)}
       transitionLabel={p.title}
       onPointerEnter={hover(1)}
       onPointerLeave={hover(0)}
@@ -49,8 +50,10 @@ function Card({ project: p, index, feature, showFallback }: { project: Project; 
       {/* Fond couleur projet au survol */}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 scale-[1.02] bg-[linear-gradient(140deg,var(--p-base),var(--p-deep))] opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100"
-      />
+        className="absolute inset-0 -z-10 scale-[1.02] opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
+        <ProjectGradient color={p.color} shade="bottom" />
+      </span>
       <div className={cn("flex items-start justify-between gap-4", feature && "lg:absolute lg:inset-x-8 lg:top-8")}>
         <span className="text-eyebrow flex items-center gap-3">
           <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color.accent }} />

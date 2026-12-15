@@ -86,11 +86,11 @@ export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
                 href="#projets"
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-fg px-6 text-sm font-medium text-bg transition-colors hover:bg-fg/85"
               >
-                Voir les projets
+                View projects
                 <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
               </a>
               <LinkButton href="/contact" variant="outline">
-                Me contacter
+                Get in touch
               </LinkButton>
             </div>
           </motion.div>
@@ -108,7 +108,7 @@ export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
                 show3DFallback ? "opacity-100" : "opacity-0",
               )}
             >
-              <LogoFallback logo="ss" palette={SS_PALETTE} title="Monogramme SS" />
+              <LogoFallback logo="ss" palette={SS_PALETTE} title="SS monogram" />
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@ export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
           <span className="relative block h-10 w-px overflow-hidden bg-line" aria-hidden>
             <span className="scroll-cue-bar absolute inset-x-0 top-0 h-1/2 bg-fg" />
           </span>
-          <span className="text-eyebrow">Scroll — 5 projets</span>
+          <span className="text-eyebrow">Scroll — 5 projects</span>
         </a>
       </div>
     </section>

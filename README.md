@@ -7,6 +7,9 @@ react-hook-form + zod.
 Tout le contenu est piloté par deux fichiers de données : **`src/data/projects.ts`**
 et **`src/data/profile.ts`**.
 
+Le site est **en anglais** (`<html lang="en">`, textes, libellés d'accessibilité, messages
+du formulaire). Cette documentation reste en français.
+
 ---
 
 ## 1. Lancer le projet
@@ -64,7 +67,7 @@ Choisissez son `logo` parmi `limbo | duo-play | cyberpunk | prp | frog`, ou cré
 composant dans `src/components/three/` et déclarez-le dans `logos.tsx` et `LogoFallback.tsx`.
 
 ### Profil — `src/data/profile.ts`
-Nom, accroche, introduction, e-mail, téléphone, localisation, LinkedIn, CV, médias du hero,
+Nom, accroche, introduction, e-mail, téléphone (`phone` affiché + `phoneHref` pour le lien), adresse postale (`address`), LinkedIn, CV, médias du hero,
 textes de la page À propos, `skills` (compétences), `tools` (badges), `timeline` (parcours).
 
 ### Navigation et SEO — `src/config/site.ts`
@@ -79,7 +82,7 @@ Dans `projects.ts`, chaque projet a un objet `color` :
 
 | Clé       | Usage                                                                 |
 | --------- | --------------------------------------------------------------------- |
-| `base`    | Fond des panneaux d'accueil, cartes au survol, rideau de transition   |
+| `base`    | Couleur d'arrivée des dégradés animés (accueil, cartes, pages projet) |
 | `deep`    | Variante plus foncée : dégradés, encre du projet en thème clair       |
 | `accent`  | Variante lumineuse : logos 3D, détails, encre du projet en thème sombre |
 | `onColor` | Texte posé sur `base` / `deep` (doit garder un contraste ≥ 4.5:1)     |
@@ -88,13 +91,27 @@ Dans `projects.ts`, chaque projet a un objet `color` :
 > clair atteigne le niveau WCAG AA. Vérifiez le contraste si vous changez une couleur
 > (par ex. avec https://webaim.org/resources/contrastchecker/).
 
+### Dégradés animés — `src/components/ui/ProjectGradient.tsx`
+Les fonds de projet ne sont plus des aplats : `<ProjectGradient color={p.color} />` dessine un
+dégradé **du noir vers la couleur du projet**, habité de formes arrondies qui dérivent et se
+déforment lentement (100 % CSS, styles `.project-gradient` / `.pg-blob` dans `globals.css`).
+Les formes restent dans le cadre de leur projet (`overflow: hidden`) et se figent si le
+visiteur préfère réduire les animations. Prop `shade` (`left` / `bottom`) : voile sombre côté
+texte pour garder le contraste. Pour les petits éléments (pastilles, rideau de transition),
+`projectGradientCss(p.color)` renvoie la version statique du dégradé.
+Utilisé dans : section projets de l'accueil (un fond par projet, fondus selon le scroll),
+cartes My Work (au survol), hero et navigation précédent / suivant des pages projet,
+sélecteur de projets.
+
 Sur une page projet, ces couleurs sont exposées en variables CSS (`--p-base`, `--p-deep`,
 `--p-accent`, `--p-on`, `--p-ink`) et en classes Tailwind (`bg-p-base`, `text-p-ink`…).
 
 ### Neutres et thèmes — `src/styles/globals.css`
 Les tokens `--bg`, `--fg`, `--fg-muted`, `--line`… sont définis pour `[data-theme="light"]`
 et `[data-theme="dark"]`. Seuls ces neutres basculent avec le thème ; les couleurs projet restent identiques.
-Les polices (Bricolage Grotesque, Inter, JetBrains Mono) sont chargées dans `src/app/layout.tsx` via `next/font`.
+Les polices sont chargées dans `src/app/layout.tsx` via `next/font` : **Raleway** pour les titres
+(`--font-display`, utilitaires `text-display-*`) et **Lato** pour tous les textes, y compris les
+libellés en capitales (`text-eyebrow`).
 
 ---
 
@@ -141,7 +158,7 @@ storageKey: "ss-theme",
 ## 7. Brancher le formulaire de contact
 
 Le formulaire (`src/components/contact/ContactForm.tsx`) est validé par zod
-(`src/lib/contact.ts`, messages en français) et protégé par un champ honeypot.
+(`src/lib/contact.ts`, messages en anglais) et protégé par un champ honeypot.
 L'envoi passe par une seule fonction, **`submitContact()`** dans `src/lib/contact.ts`,
 qui simule pour l'instant un envoi réussi (marquée `TODO`). Remplacez son contenu :
 
@@ -175,7 +192,7 @@ export async function POST(req: Request) {
   if (parsed.data.website) return Response.json({ ok: true }); // honeypot
   await resend.emails.send({
     from: "Portfolio <contact@votre-domaine.fr>",
-    to: "contact@soheil-sharshar.fr",
+    to: "sharsharsoheil09@gmail.com",
     replyTo: parsed.data.email,
     subject: `[Portfolio] ${parsed.data.subject} — ${parsed.data.name}`,
     text: parsed.data.message,
@@ -224,8 +241,12 @@ src/
 
 ### Logos 3D
 - Les logos sont **procéduraux** : aucun modèle externe. Seule une police typeface
-  (`public/fonts/ss-display.typeface.json`, Helvetiker Bold réduite au glyphe « S »,
-  licence MgOpen dans `public/fonts/`) sert au logo « SS ».
+  (`public/fonts/ss-monogram.typeface.json`, glyphe « S » dérivé de Raleway ExtraBold,
+  licence SIL OFL dans `public/fonts/`) sert au logo « SS ».
+- **Logo SS** (`LogoSS.tsx`) : deux « S » décalés en profondeur — nacre irisée devant, chrome
+  bleu derrière —, qui gravitent l'un autour de l'autre, vrillent à tour de rôle toutes les
+  6,5 s (`CYCLE`) et sont entourés de deux anneaux orbitaux. Le scroll les écarte et les fait
+  pivoter. Palette : `SS_PALETTE` dans `src/components/three/types.ts`.
 - **Accueil** : un seul `<Canvas>` fixe. Chaque logo s'ancre sur un emplacement DOM
   (`data-anchor`) et sa présence / progression est pilotée par le scroll (`homeStore`).
 - **My Work** : un seul canvas, une `<View>` drei par carte.
