@@ -10,9 +10,9 @@ import { Logo } from "./logos";
 import { StudioLights } from "./SceneCanvas";
 import { TickerDriver } from "./TickerDriver";
 import { placeOnElement } from "./anchor";
-import { SS_PALETTE, type LogoPalette, type LogoState } from "./types";
+import type { LogoPalette, LogoState } from "./types";
 
-type AnchoredProps = { logo: LogoKey; palette: LogoPalette; index?: number; lite: boolean };
+type AnchoredProps = { logo: LogoKey; palette: LogoPalette; index: number; lite: boolean };
 
 /**
  * Un logo ancré sur un emplacement DOM (`data-anchor`), dont la présence et la
@@ -22,7 +22,7 @@ function AnchoredLogo({ logo, palette, index, lite }: AnchoredProps) {
   const anchor = useRef<Group>(null);
   const el = useRef<Element | null>(null);
   const state = useRef<LogoState>({ presence: 0, progress: 0, hover: 0 });
-  const selector = index === undefined ? '[data-anchor="hero"]' : `[data-anchor="project-${index}"]`;
+  const selector = `[data-anchor="project-${index}"]`;
 
   useFrame((s) => {
     const g = anchor.current;
@@ -36,10 +36,7 @@ function AnchoredLogo({ logo, palette, index, lite }: AnchoredProps) {
     }
     const vh = s.size.height;
     const onScreen = r.bottom > -50 && r.top < vh + 50;
-    if (index === undefined) {
-      st.presence = onScreen ? clamp(1 - homeStore.heroOut * 1.4) : 0;
-      st.progress = homeStore.heroOut;
-    } else if (homeStore.pinned) {
+    if (homeStore.pinned) {
       // Plateau autour du projet actif, crossfade court entre deux projets.
       const near = smoothstep(1 - (Math.abs(homeStore.f - index) - 0.12) / 0.42);
       st.presence = onScreen ? near * homeStore.enter * (1 - homeStore.leave) : 0;
@@ -58,19 +55,19 @@ function AnchoredLogo({ logo, palette, index, lite }: AnchoredProps) {
 }
 
 /**
- * Rien à dessiner une fois le hero et la section projets sortis de l'écran.
+ * Rien à dessiner tant que la section projets n'est pas à l'écran (ni après sa sortie).
  * On continue ~1 s après, le temps que les logos finissent de se dissoudre.
  */
 let lastActive = 0;
 const homeNeedsRender = () => {
   const now = performance.now();
-  if (homeStore.heroOut < 1 || homeStore.leave < 1) lastActive = now;
+  if (homeStore.enter > 0 && homeStore.leave < 1) lastActive = now;
   return now - lastActive < 1000;
 };
 
 /**
- * Canvas UNIQUE de l'accueil (fixe, plein écran, sans interaction) : le logo SS et
- * les 5 logos projets partagent la même scène et s'échangent selon le scroll.
+ * Canvas UNIQUE de l'accueil (fixe, plein écran, sans interaction) : les 5 logos projets
+ * partagent la même scène et s'échangent selon le scroll.
  */
 export default function HomeScene({ lite, onReady }: { lite: boolean; onReady?: () => void }) {
   return (
@@ -84,7 +81,6 @@ export default function HomeScene({ lite, onReady }: { lite: boolean; onReady?: 
       >
         <TickerDriver shouldRender={homeNeedsRender} />
         <StudioLights />
-        <AnchoredLogo logo="ss" palette={SS_PALETTE} lite={lite} />
         {projects.map((p, i) => (
           <AnchoredLogo key={p.slug} logo={p.logo} palette={p.color} index={i} lite={lite} />
         ))}

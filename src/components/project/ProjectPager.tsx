@@ -1,7 +1,8 @@
 import { getAdjacentProjects, type Project } from "@/data/projects";
 import { TLink } from "@/components/layout/PageTransition";
 import { LogoFallback } from "@/components/three/LogoFallback";
-import { ProjectGradient, projectGradientCss } from "@/components/ui/ProjectGradient";
+import { ProjectGradient } from "@/components/ui/ProjectGradient";
+import { projectGradientCss } from "@/lib/projectGradient";
 
 /** Navigation bas de page : projet précédent / suivant, dans leur couleur. */
 export function ProjectPager({ project }: { project: Project }) {

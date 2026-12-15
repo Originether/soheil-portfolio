@@ -332,7 +332,7 @@ html[data-intro="on"] body {
   contain: paint;
   pointer-events: none;
   background:
-    radial-gradient(85% 75% at 92% 96%, color-mix(in oklab, var(--gb) 70%, transparent), transparent 72%),
+    radial-gradient(85% 75% at calc(92% - var(--pg-c, 0) * 12%) calc(96% - var(--pg-c, 0) * 18%), color-mix(in oklab, var(--gb) 70%, transparent), transparent 72%),
     linear-gradient(128deg, #000 0%, #000 22%, color-mix(in oklab, var(--gd) 75%, #000) 58%, var(--gb) 112%);
 }
 /* Voile de lisibilité au-dessus des formes */
@@ -419,6 +419,19 @@ html[data-intro="on"] body {
   100% { transform: translate3d(10%, -6%, 0) rotate(30deg); }
 }
 
+/* Couche par forme, déplacée selon le scroll (--pg-c : -1 → 1, 0 au centre de l'écran) */
+.pg-move {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform: translate3d(calc(var(--pg-c, 0) * var(--mx)), calc(var(--pg-c, 0) * var(--my)), 0)
+    rotate(calc(var(--pg-c, 0) * var(--mr))) scale(calc(1 + var(--pg-c, 0) * var(--ms)));
+}
+.pg-move-1 { --mx: -6%; --my: -16%; --mr: 12deg; --ms: 0.14; }
+.pg-move-2 { --mx: 12%; --my: 22%; --mr: -16deg; --ms: -0.12; }
+.pg-move-3 { --mx: -26%; --my: -34%; --mr: 28deg; --ms: 0.3; }
+.pg-move-4 { --mx: 18%; --my: -20%; --mr: -8deg; --ms: 0.18; }
+
 .project-gradient.is-still .pg-blob {
   animation: none;
 }
@@ -426,8 +439,108 @@ html[data-intro="on"] body {
   .pg-blob {
     animation: none !important;
   }
+  .pg-move {
+    transform: none;
+  }
 }
 /* Couches masquées (accueil, cartes non survolées) : on suspend l'animation. */
 .project-gradient[data-paused="true"] .pg-blob {
   animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Hero de l'accueil : vidéo de fond floutée (HeroBackdrop)
+   -------------------------------------------------------------------------- */
+.hero-backdrop-media {
+  filter: blur(7px) saturate(1.05);
+  transform: scale(1.08); /* masque les bords transparents du flou */
+}
+.hero-backdrop-scrim {
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--bg) 72%, transparent) 0%, color-mix(in oklab, var(--bg) 45%, transparent) 55%, color-mix(in oklab, var(--bg) 25%, transparent) 100%),
+    linear-gradient(to bottom, color-mix(in oklab, var(--bg) 35%, transparent) 0%, transparent 22%, transparent 70%, var(--bg) 100%);
+}
+/* Fond provisoire tant que la vidéo n'est pas fournie */
+.hero-backdrop-ph {
+  background: var(--bg-sunken);
+  filter: blur(40px);
+}
+.hb-blob-1,
+.hb-blob-2,
+.hb-blob-3 {
+  border-radius: 50%;
+}
+.hb-blob-1 {
+  width: 55vw;
+  left: 38%;
+  top: -15%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--ph-accent) 55%, var(--ph-base)) 0%, transparent 68%);
+  animation-name: pg-drift-a;
+  animation-duration: 18s;
+}
+.hb-blob-2 {
+  width: 40vw;
+  left: 8%;
+  bottom: -20%;
+  background: radial-gradient(circle, var(--ph-deep) 0%, transparent 70%);
+  animation-name: pg-drift-b;
+  animation-duration: 22s;
+}
+.hb-blob-3 {
+  width: 28vw;
+  right: 4%;
+  bottom: 5%;
+  background: radial-gradient(circle, var(--ph-base) 0%, transparent 70%);
+  animation-name: pg-drift-c;
+  animation-duration: 16s;
+}
+
+/* --------------------------------------------------------------------------
+   Page About : fond noir / vert très sombre + sphères au scroll (AboutAtmosphere)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --atmo-1: #f3f0ea;
+  --atmo-2: #e2eae1;
+  --atmo-glow: rgb(120 165 130 / 0.28);
+  --sph-hi: #ffffff;
+  --sph-mid: #b9d2bf;
+  --sph-low: #7fa58a;
+  --sph-alpha: 0.55;
+}
+[data-theme="dark"] {
+  --atmo-1: #000000;
+  --atmo-2: #06150d;
+  --atmo-glow: rgb(28 84 52 / 0.35);
+  --sph-hi: #2f6447;
+  --sph-mid: #0f2b1b;
+  --sph-low: #020805;
+  --sph-alpha: 0.6;
+}
+.about-atmo {
+  background: linear-gradient(180deg, var(--atmo-1) 0%, var(--atmo-2) 22%, var(--atmo-1) 48%, var(--atmo-2) 74%, var(--atmo-1) 100%);
+}
+.about-atmo-view {
+  background: radial-gradient(60% 45% at 70% var(--glow-y, 30%), var(--atmo-glow), transparent 70%);
+}
+.about-sphere {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: var(--sph-alpha);
+  will-change: transform;
+}
+/* Sphère « pleine » : reflet en haut à gauche, ombre en bas à droite */
+.about-sphere-a {
+  background: radial-gradient(circle at 32% 28%, var(--sph-hi) 0%, var(--sph-mid) 38%, var(--sph-low) 72%, transparent 72.5%);
+}
+/* Sphère plus sombre, contour lumineux discret */
+.about-sphere-b {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 68%, color-mix(in oklab, var(--sph-hi) 60%, transparent) 70.5%, transparent 72%),
+    radial-gradient(circle at 36% 30%, var(--sph-mid) 0%, var(--sph-low) 70%, transparent 71%);
+}
+/* Petite sphère lumineuse */
+.about-sphere-c {
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--sph-hi) 70%, white) 0%, var(--sph-hi) 30%, var(--sph-mid) 66%, transparent 70%);
 }

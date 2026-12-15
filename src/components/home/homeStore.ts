@@ -9,8 +9,6 @@ export const homeStore = {
   enter: 0,
   /** Sortie de la section projets (0 → 1). */
   leave: 0,
-  /** Sortie du hero (0 → 1). */
-  heroOut: 0,
   /** Vrai si la section projets est épinglée (desktop + animations autorisées). */
   pinned: false,
 };
@@ -19,6 +17,5 @@ export function resetHomeStore() {
   homeStore.f = 0;
   homeStore.enter = 0;
   homeStore.leave = 0;
-  homeStore.heroOut = 0;
   homeStore.pinned = false;
 }

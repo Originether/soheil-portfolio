@@ -5,7 +5,7 @@ Déposez ici les vrais médias. Les chemins attendus sont déclarés dans
 
 ```
 public/media/
-  home/        showreel-01.mp4, showreel-02.mp4
+  home/        hero-background.mp4 (+ hero-background.jpg), showreel-01.mp4, showreel-02.mp4
   about/       portrait.jpg, ux-research.jpg, …
   limbo/       hero.mp4, journey.png, prototype.mp4, …, render-01.png
   duo-play/    …

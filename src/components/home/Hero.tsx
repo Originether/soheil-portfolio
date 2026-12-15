@@ -3,14 +3,12 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { Media } from "@/components/ui/Media";
 import { LinkButton } from "@/components/ui/Button";
-import { LogoFallback } from "@/components/three/LogoFallback";
-import { SS_PALETTE } from "@/components/three/types";
+import { HeroBackdrop } from "./HeroBackdrop";
 import { useSiteEntranceReady } from "@/lib/intro";
-import { homeStore } from "./homeStore";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -29,20 +27,13 @@ function Line({ children, delay, className, play }: { children: React.ReactNode;
   );
 }
 
-export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
+export function Hero() {
   const ref = useRef<HTMLElement>(null);
   // Les animations d'entrée attendent la fin de l'écran d'intro (s'il est affiché).
   const play = useSiteEntranceReady();
 
   useGSAP(
     () => {
-      ScrollTrigger.create({
-        trigger: ref.current,
-        start: "top top",
-        end: "bottom top",
-        onUpdate: (s) => (homeStore.heroOut = s.progress),
-        onRefresh: (s) => (homeStore.heroOut = s.progress),
-      });
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.to("[data-hero-parallax]", {
@@ -56,9 +47,12 @@ export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
   );
 
   return (
-    <section ref={ref} aria-labelledby="hero-title" className="relative pt-28 md:pt-36">
+    <section ref={ref} aria-labelledby="hero-title" className="relative isolate">
+      {/* Bloc d'introduction posé sur la vidéo de fond floutée */}
+      <div className="relative isolate pb-16 pt-28 md:pb-20 md:pt-36">
+        <HeroBackdrop media={profile.heroBackground} play={play} />
       <div className="container-x grid items-center gap-y-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-12 lg:gap-x-10">
-        <div className="order-2 lg:order-1 lg:col-span-7">
+        <div className="lg:col-span-8 xl:col-span-7">
           <motion.p
             className="text-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-subtle"
             initial={{ opacity: 0 }}
@@ -96,26 +90,11 @@ export function Hero({ show3DFallback }: { show3DFallback: boolean }) {
           </motion.div>
         </div>
 
-        {/* Emplacement du logo 3D SS (la scène partagée s'y ancre) */}
-        <div className="order-1 lg:order-2 lg:col-span-5">
-          <div
-            data-anchor="hero"
-            className="relative mx-auto aspect-square w-[min(68vw,22rem)] lg:w-full lg:max-w-[34rem]"
-          >
-            <div
-              className={cn(
-                "absolute inset-0 p-[14%] transition-opacity duration-700",
-                show3DFallback ? "opacity-100" : "opacity-0",
-              )}
-            >
-              <LogoFallback logo="ss" palette={SS_PALETTE} title="SS monogram" />
-            </div>
-          </div>
-        </div>
+      </div>
       </div>
 
       {/* Vidéos d'illustration */}
-      <div className="container-x mt-16 md:mt-20" data-hero-parallax>
+      <div className="container-x" data-hero-parallax>
         <div className="grid gap-4 md:grid-cols-12 md:gap-6">
           {profile.heroMedia.map((m, i) => (
             <motion.div

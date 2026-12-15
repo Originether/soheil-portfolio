@@ -1,5 +1,8 @@
-import type { ComponentProps, CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type ComponentProps, type CSSProperties } from "react";
 import type { ProjectColor } from "@/data/projects";
+import { trackScrollProgress } from "@/lib/scrollVars";
 import { cn } from "@/lib/utils";
 
 type Props = Omit<ComponentProps<"div">, "color"> & {
@@ -8,41 +11,52 @@ type Props = Omit<ComponentProps<"div">, "color"> & {
   className?: string;
   style?: CSSProperties;
   /**
-   * Assombrit le côté gauche (là où se trouvent les textes) pour garder un bon contraste.
+   * Assombrit le côté du texte pour garder un bon contraste.
    * « left » : voile horizontal ; « bottom » : voile vertical ; « none » : aucun.
    */
   shade?: "left" | "bottom" | "none";
   /** Formes figées (vignettes, éléments cachés). */
   still?: boolean;
+  /**
+   * « auto » : les formes évoluent selon la position de l'élément dans l'écran.
+   * « manual » : le parent pilote lui-même la variable CSS `--pg-c` (-1 → 1),
+   * par exemple la section projets épinglée de l'accueil.
+   */
+  scroll?: "auto" | "manual";
 };
 
 /**
  * Fond d'un projet : dégradé du noir vers la couleur du projet, habité par
- * des formes arrondies qui dérivent et se déforment lentement.
- * Tout reste dans le cadre du parent (overflow: hidden) ; 100 % CSS (transforms
- * animés par le compositeur), figé si l'utilisateur préfère réduire les animations.
+ * des formes arrondies qui dérivent lentement (animation CSS) et qui se
+ * déplacent, tournent et grandissent au fil du scroll (`--pg-c`).
+ * Tout reste dans le cadre du parent (overflow: hidden) ; figé si l'utilisateur
+ * préfère réduire les animations.
  */
-export function ProjectGradient({ color, className, style, shade = "none", still, ...rest }: Props) {
+export function ProjectGradient({ color, className, style, shade = "none", still, scroll = "auto", ...rest }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scroll !== "auto" || !ref.current) return;
+    return trackScrollProgress(ref.current);
+  }, [scroll]);
+
   const vars = color
     ? ({ "--g-base": color.base, "--g-deep": color.deep, "--g-accent": color.accent } as CSSProperties)
     : undefined;
   return (
     <div
       {...rest}
+      ref={ref}
       aria-hidden
       className={cn("project-gradient", still && "is-still", className)}
       data-shade={shade}
       style={{ ...vars, ...style }}
     >
-      <span className="pg-blob pg-blob-1" />
-      <span className="pg-blob pg-blob-2" />
-      <span className="pg-blob pg-blob-3" />
-      <span className="pg-blob pg-blob-4" />
+      {[1, 2, 3, 4].map((n) => (
+        <span key={n} className={`pg-move pg-move-${n}`}>
+          <span className={`pg-blob pg-blob-${n}`} />
+        </span>
+      ))}
     </div>
   );
-}
-
-/** Version statique (CSS `background`) : rideau de transition, pastilles, etc. */
-export function projectGradientCss(c: Pick<ProjectColor, "base" | "deep" | "accent">) {
-  return `radial-gradient(70% 90% at 85% 80%, ${c.base} 0%, transparent 70%), linear-gradient(135deg, #000 0%, #000 25%, ${c.deep} 65%, ${c.base} 100%)`;
 }

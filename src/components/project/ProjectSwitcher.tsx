@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 import { cn, pad2 } from "@/lib/utils";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { TLink } from "@/components/layout/PageTransition";
-import { projectGradientCss } from "@/components/ui/ProjectGradient";
+import { projectGradientCss } from "@/lib/projectGradient";
 import { LogoFallback } from "@/components/three/LogoFallback";
 
 const ease = [0.16, 1, 0.3, 1] as const;

@@ -24,7 +24,7 @@ export function HomeExperience() {
   return (
     <>
       {mount3D && <HomeScene lite={lite} onReady={() => setSceneReady(true)} />}
-      <Hero show3DFallback={showFallback} />
+      <Hero />
       <ProjectsScroller showFallback={showFallback} />
       <ContactBlock />
     </>

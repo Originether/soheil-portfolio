@@ -14,7 +14,6 @@ import { useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { useLenis } from "@/components/layout/SmoothScroll";
 import { useTheme } from "@/components/layout/ThemeProvider";
 import { LogoMark } from "@/components/layout/LogoMark";
-import { SS_FONT_URL } from "@/components/three/LogoSS";
 import { IntroTextBox } from "./IntroTextBox";
 import { IntroProgressBar } from "./IntroProgressBar";
 import { useIntroTimeline } from "./useIntroTimeline";
@@ -174,7 +173,6 @@ export function IntroLoader() {
   useEffect(() => {
     if (!running) return;
     router.prefetch("/");
-    fetch(SS_FONT_URL).catch(() => {});
     if (webgl && !reduced) import("@/components/three/HomeScene").catch(() => {});
   }, [running, router, webgl, reduced]);
 

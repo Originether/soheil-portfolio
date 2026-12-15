@@ -4,8 +4,6 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { Media } from "@/components/ui/Media";
-import { Logo3D } from "@/components/three/Logo3D";
-import { SS_PALETTE } from "@/components/three/types";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -46,9 +44,6 @@ export function AboutHero() {
           transition={{ duration: 1.1, delay: 0.4, ease }}
         >
           <Media media={profile.about.portrait} priority sizes="(min-width: 1024px) 33vw, 100vw" className="rounded-3xl" />
-          <div className="absolute -bottom-10 -left-6 rounded-full border border-line bg-glass p-2 backdrop-blur-xl md:-left-10">
-            <Logo3D logo="ss" palette={SS_PALETTE} title="3D SS monogram" scrollTarget={ref} className="size-28 md:size-32" />
-          </div>
         </motion.div>
       </div>
     </section>

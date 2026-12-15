@@ -56,6 +56,8 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
           layer.style.opacity = String(o);
           layer.style.visibility = o > 0.001 ? "visible" : "hidden";
           layer.dataset.paused = String(o < 0.001);
+          // Les formes évoluent au fil du scroll : -1 (projet qui arrive) → 0 → 1 (projet qui part).
+          layer.style.setProperty("--pg-c", clamp(f - k, -1, 1).toFixed(4));
         });
         const idx = Math.round(f);
         if (idx !== activeRef.current) {
@@ -204,6 +206,7 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
             color={p.color}
             shade="left"
             data-stage-gradient={i}
+            scroll="manual"
             className="hidden pinmode:block"
             style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? "visible" : "hidden" }}
           />

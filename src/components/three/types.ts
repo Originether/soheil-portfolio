@@ -24,6 +24,3 @@ export type { LogoKey };
 export const createLogoState = (init?: Partial<LogoState>): LogoStateRef => ({
   current: { presence: 1, progress: 0, hover: 0, ...init },
 });
-
-/** Palette du logo personnel « SS » : nacre (base) + chrome bleu électrique (accent). */
-export const SS_PALETTE: LogoPalette = { base: "#eeeae3", deep: "#16171c", accent: "#6f9dff" };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { profile, timeline, tools } from "@/data/profile";
 import { AboutHero } from "@/components/about/AboutHero";
+import { AboutAtmosphere } from "@/components/about/AboutAtmosphere";
 import { Skills } from "@/components/about/Skills";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <AboutAtmosphere>
       <AboutHero />
 
       <section aria-label="Manifesto" className="container-x pt-32 md:pt-44">
@@ -80,6 +81,6 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </AboutAtmosphere>
   );
 }

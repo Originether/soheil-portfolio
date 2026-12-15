@@ -33,6 +33,21 @@ export const profile = {
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.",
   copyrightYear: 2026,
 
+  /**
+   * Vidéo de fond du hero d'accueil (affichée floutée derrière le texte d'introduction).
+   * Déposez le fichier dans /public/media/home/hero-background.mp4 (et une image
+   * d'aperçu si possible), puis passez `ready: true`.
+   */
+  heroBackground: {
+    type: "video",
+    src: "/media/home/hero-background.mp4",
+    poster: "/media/home/hero-background.jpg",
+    alt: "",
+    ratio: "16/9",
+    label: "Background video",
+    ready: false,
+  } satisfies Media,
+
   /** Médias d'illustration du hero d'accueil (vidéos 16:9). */
   heroMedia: [
     { type: "video", src: "/media/home/showreel-01.mp4", alt: "Showreel — excerpt 1", ratio: "16/9", label: "Video — 16:9" },

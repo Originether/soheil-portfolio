@@ -44,7 +44,7 @@ export function Skills() {
         <ol className="mt-24 gap-6 [column-fill:_balance] sm:columns-2 md:mt-36 lg:gap-8" start={5}>
           {masonry.map((s, i) => (
             <li key={s.title} className="mb-6 break-inside-avoid lg:mb-8">
-              <Reveal delay={(i % 2) * 0.1} className="rounded-3xl border border-line bg-bg-elev p-3">
+              <Reveal delay={(i % 2) * 0.1} className="rounded-3xl border border-line bg-bg-elev/55 p-3 backdrop-blur-md">
                 <Media media={s.media} className="rounded-2xl" />
                 <div className="p-4 pt-6 md:p-6">
                   <span className="text-eyebrow text-fg-subtle">{pad2(i + 5)}</span>

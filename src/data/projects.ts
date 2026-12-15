@@ -40,7 +40,7 @@ export type ProjectColor = {
   onColor: string;
 };
 
-export type LogoKey = "ss" | "limbo" | "duo-play" | "cyberpunk" | "prp" | "frog";
+export type LogoKey = "limbo" | "duo-play" | "cyberpunk" | "prp" | "frog";
 
 export type WorkBlock =
   | { type: "text"; title?: string; text: string }

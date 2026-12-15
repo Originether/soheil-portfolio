@@ -40,10 +40,10 @@ Le site est servi sur http://localhost:3000.
 
 | Route            | Contenu                                                                 |
 | ---------------- | ----------------------------------------------------------------------- |
-| `/`              | Hero + logo 3D SS, défilement épinglé des 5 projets, bloc contact       |
+| `/`              | Hero sur vidéo de fond floutée, défilement épinglé des 5 projets, contact |
 | `/work`          | Sélection des projets (cartes couleur + logos 3D)                       |
 | `/work/[slug]`   | Template projet commun (généré pour chaque entrée de `projects.ts`)     |
-| `/about`         | Présentation, compétences, outils, parcours                             |
+| `/about`         | Présentation, compétences, outils, parcours (fond vert / noir à sphères) |
 | `/contact`       | Coordonnées + formulaire                                                |
 
 ---
@@ -103,6 +103,19 @@ Utilisé dans : section projets de l'accueil (un fond par projet, fondus selon l
 cartes My Work (au survol), hero et navigation précédent / suivant des pages projet,
 sélecteur de projets.
 
+**Évolution au scroll** : chaque forme est posée dans une couche `.pg-move` qui se déplace,
+tourne et change d'échelle selon la variable CSS `--pg-c` (−1 quand le bloc entre par le
+bas de l'écran, 0 au centre, +1 quand il sort par le haut). Elle est calculée par
+`src/lib/scrollVars.ts` (un seul écouteur de scroll pour toute la page) ; dans la section
+épinglée de l'accueil, c'est `ProjectsScroller` qui la pilote (`scroll="manual"`).
+Amplitudes réglables dans `globals.css` (`--mx`, `--my`, `--mr`, `--ms` de `.pg-move-1` à `-4`).
+
+### Page About — `src/components/about/AboutAtmosphere.tsx`
+Fond dégradé noir / vert très sombre (version vert pâle en thème clair) et sphères qui
+traversent l'écran à des vitesses différentes au fil du scroll. Positions, tailles et
+déplacements : tableau `SPHERES` ; couleurs : variables `--atmo-*` et `--sph-*` dans
+`globals.css`. Les cartes des compétences sont translucides pour laisser deviner les sphères.
+
 Sur une page projet, ces couleurs sont exposées en variables CSS (`--p-base`, `--p-deep`,
 `--p-accent`, `--p-on`, `--p-ink`) et en classes Tailwind (`bg-p-base`, `text-p-ink`…).
 
@@ -130,6 +143,13 @@ heroMedia: { type: "video", src: limbo("hero.mp4"), alt: "…", ratio: "16/9", r
 
 - Les **vidéos** sont muettes, en boucle, en `playsInline`, chargées et lues seulement
   quand elles sont visibles. Vous pouvez ajouter un `poster`.
+- **Vidéo de fond du hero d'accueil** : `profile.heroBackground` dans `src/data/profile.ts`
+  (fichier attendu : `public/media/home/hero-background.mp4`, aperçu
+  `hero-background.jpg`). Elle est affichée floutée (`.hero-backdrop-media`, `blur(7px)`)
+  sous un voile dans la couleur du thème (`.hero-backdrop-scrim`) pour garder le texte
+  lisible. Tant que `ready` vaut `false`, un fond animé flou et un petit libellé
+  « Background video · coming soon » tiennent sa place. Préférez une vidéo calme, courte
+  (10–20 s), sans texte, compressée (≈ 2–4 Mo, 1080p suffit vu le flou).
 - Les **images** passent par `next/image` (optimisation et lazy-loading automatiques).
 - Le **CV** : déposez `public/media/cv-soheil-sharshar.pdf` puis `cv.ready: true` dans `profile.ts`.
 - `alt` est obligatoire : décrivez le média pour les lecteurs d'écran.
@@ -222,7 +242,7 @@ src/
     layout/               Header, Footer, ThemeToggle, ThemeProvider, PageTransition (TLink),
                           SmoothScroll (Lenis ↔ ScrollTrigger), Cursor, Providers
     three/                SceneCanvas, HomeScene (canvas unique de l'accueil), WorkScene (Views),
-                          Logo3D, LogoSS, LogoLimbo, LogoDuoPlay, LogoCyberpunk, LogoPRP, LogoFrog,
+                          Logo3D, LogoLimbo, LogoDuoPlay, LogoCyberpunk, LogoPRP, LogoFrog,
                           LogoRig (présence/parallaxe), LogoFallback (SVG)
     intro/                IntroLoader, IntroScene, CardSwarm, IntroTextBox, IntroProgressBar,
                           useIntroTimeline, logoShape (écran d'introduction, § 9)
@@ -240,13 +260,9 @@ src/
 ```
 
 ### Logos 3D
-- Les logos sont **procéduraux** : aucun modèle externe. Seule une police typeface
-  (`public/fonts/ss-monogram.typeface.json`, glyphe « S » dérivé de Raleway ExtraBold,
-  licence SIL OFL dans `public/fonts/`) sert au logo « SS ».
-- **Logo SS** (`LogoSS.tsx`) : deux « S » décalés en profondeur — nacre irisée devant, chrome
-  bleu derrière —, qui gravitent l'un autour de l'autre, vrillent à tour de rôle toutes les
-  6,5 s (`CYCLE`) et sont entourés de deux anneaux orbitaux. Le scroll les écarte et les fait
-  pivoter. Palette : `SS_PALETTE` dans `src/components/three/types.ts`.
+- Les logos (un par projet) sont **procéduraux** : aucun modèle ni fichier externe.
+  Le logo 3D aux initiales « SS » a été retiré du site ; seul le petit monogramme plat
+  de l'en-tête et du pied de page (`LogoMark.tsx`) reste.
 - **Accueil** : un seul `<Canvas>` fixe. Chaque logo s'ancre sur un emplacement DOM
   (`data-anchor`) et sa présence / progression est pilotée par le scroll (`homeStore`).
 - **My Work** : un seul canvas, une `<View>` drei par carte.

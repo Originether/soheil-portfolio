@@ -2,7 +2,8 @@ import type { Project } from "@/data/projects";
 import { pad2 } from "@/lib/utils";
 import { LinkButton } from "@/components/ui/Button";
 import { LogoFallback } from "@/components/three/LogoFallback";
-import { ProjectGradient, projectGradientCss } from "@/components/ui/ProjectGradient";
+import { ProjectGradient } from "@/components/ui/ProjectGradient";
+import { projectGradientCss } from "@/lib/projectGradient";
 
 /** Ligne masquée animée par GSAP (reveal ligne par ligne). */
 function L({ children, className }: { children: React.ReactNode; className?: string }) {
