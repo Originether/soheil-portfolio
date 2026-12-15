@@ -20,7 +20,7 @@ export function ProjectHero({ project: p, index }: { project: Project; index: nu
       style={{ background: "#000" }}
     >
       {/* Fond : dégradé animé du projet, puis la vidéo mood plein écran dès qu'elle est fournie */}
-      <ProjectGradient color={p.color} className="-z-30" />
+      <ProjectGradient color={p.color} pattern={p.logo} count={12} seed="hero" className="-z-30" />
       {p.heroMedia.ready && (
         <div className="absolute inset-0 -z-20">
           <Media media={p.heroMedia} fill parallax priority sizes="100vw" />

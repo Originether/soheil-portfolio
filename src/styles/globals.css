@@ -444,8 +444,138 @@ html[data-intro="on"] body {
   }
 }
 /* Couches masquées (accueil, cartes non survolées) : on suspend l'animation. */
-.project-gradient[data-paused="true"] .pg-blob {
+.project-gradient[data-paused="true"] .pg-blob,
+.project-gradient[data-paused="true"] .ps-anim {
   animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   Formes propres à chaque projet (projectShapes.ts / ShapeArt.tsx)
+   limbo : sphères · duo-play : rectangles · cyberpunk : triangles
+   prp : hexagones · frog : orbites au trait
+   -------------------------------------------------------------------------- */
+.project-gradient[data-pattern] {
+  container-type: size;
+}
+/* Position + mouvement lié au scroll (--pg-c), propre à chaque forme */
+.ps-item {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  transform: translate3d(calc(var(--pg-c, 0) * var(--mx, 0px)), calc(var(--pg-c, 0) * var(--my, 0px)), 0)
+    rotate(calc(var(--rot, 0deg) + var(--pg-c, 0) * var(--mr, 0deg))) scale(calc(1 + var(--pg-c, 0) * var(--ms, 0)));
+}
+.ps-anim {
+  display: block;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+.ps-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Limbo : les sphères flottent et respirent, comme sous l'eau */
+.ps-anim-limbo {
+  animation-name: ps-float;
+  animation-direction: alternate;
+}
+@keyframes ps-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -12%, 0) scale(1.04); }
+  100% { transform: translate3d(-3%, -22%, 0) scale(0.97); }
+}
+/* Duo Play : les rectangles glissent d'un côté à l'autre, comme un échange */
+.ps-anim-duo-play {
+  animation-name: ps-rally;
+  animation-direction: alternate;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes ps-rally {
+  0% { transform: translate3d(-10%, 0, 0) rotate(-3deg); }
+  100% { transform: translate3d(10%, 4%, 0) rotate(3deg); }
+}
+/* Cyberpunk : triangles néon, rotation lente et sursauts « glitch » */
+.ps-anim-cyberpunk {
+  animation-name: ps-glitch;
+  animation-timing-function: linear;
+}
+.ps-fill-glow {
+  filter: drop-shadow(0 0 6px var(--ga)) drop-shadow(0 0 14px color-mix(in oklab, var(--ga) 50%, transparent));
+}
+@keyframes ps-glitch {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  44% { transform: translate3d(0, -6%, 0) rotate(8deg); opacity: 1; }
+  45% { transform: translate3d(7%, -6%, 0) rotate(8deg) skewX(-8deg); opacity: 0.35; }
+  46% { transform: translate3d(-4%, -6%, 0) rotate(8deg); opacity: 1; }
+  47% { transform: translate3d(0, -6%, 0) rotate(8deg); opacity: 0.6; }
+  48% { opacity: 1; }
+  88% { transform: translate3d(0, 4%, 0) rotate(-6deg); opacity: 1; }
+  89% { transform: translate3d(-6%, 4%, 0) rotate(-6deg) skewX(10deg); opacity: 0.4; }
+  90% { transform: translate3d(0, 4%, 0) rotate(-6deg); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+}
+/* PRP : les hexagones pivotent d'un sixième de tour et « pulsent » */
+.ps-anim-prp {
+  animation-name: ps-hex;
+}
+@keyframes ps-hex {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(30deg) scale(1.08); }
+  100% { transform: rotate(60deg) scale(1); }
+}
+/* frog : orbites qui tournent en continu */
+.ps-anim-frog {
+  animation-name: ps-orbit;
+  animation-timing-function: linear;
+}
+@keyframes ps-orbit {
+  to { transform: rotate(360deg); }
+}
+.project-gradient.is-still .ps-anim {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-anim {
+    animation: none !important;
+  }
+  .ps-item {
+    transform: rotate(var(--rot, 0deg));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Fond des pages projet (ProjectAtmosphere) : formes du projet qui défilent
+   pendant toute la lecture, du hero jusqu'à la fin du projet (pied de page exclu).
+   -------------------------------------------------------------------------- */
+.project-atmo {
+  --gb: var(--p-base);
+  --gd: var(--p-deep);
+  --ga: var(--p-accent);
+  --pa-alpha: 0.32;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, color-mix(in oklab, var(--p-base) 7%, var(--bg)) 30%, var(--bg) 55%, color-mix(in oklab, var(--p-base) 8%, var(--bg)) 85%, var(--bg) 100%);
+}
+[data-theme="dark"] .project-atmo {
+  --pa-alpha: 0.5;
+  background:
+    linear-gradient(180deg, #000 0%, color-mix(in oklab, var(--p-deep) 45%, #000) 30%, #000 55%, color-mix(in oklab, var(--p-deep) 50%, #000) 85%, #000 100%);
+}
+.project-atmo-view {
+  background: radial-gradient(55% 45% at var(--glow-x, 75%) var(--glow-y, 30%), color-mix(in oklab, var(--p-base) 22%, transparent), transparent 70%);
+}
+.pa-shape {
+  position: absolute;
+  top: 0;
+  display: block;
+  opacity: var(--pa-alpha);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-shape .ps-anim {
+    animation: none !important;
+  }
 }
 
 /* --------------------------------------------------------------------------

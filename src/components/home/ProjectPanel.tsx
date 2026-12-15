@@ -25,7 +25,7 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
       data-index={index}
     >
       {/* Fond dégradé propre au panneau (mode empilé ; en mode épinglé, la scène gère les fonds) */}
-      <ProjectGradient color={p.color} shade="bottom" className="-z-10 pinmode:hidden" />
+      <ProjectGradient color={p.color} pattern={p.logo} shade="bottom" className="-z-10 pinmode:hidden" />
       <div className="container-x grid w-full gap-y-6 pb-16 pt-24 pinmode:py-0 lg:grid-cols-12 lg:gap-x-10">
         {/* Emplacement du logo 3D (ancre de la scène partagée) */}
         <div className="lg:order-2 lg:col-span-4 lg:col-start-8 xl:col-span-5 xl:col-start-8">

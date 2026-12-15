@@ -110,6 +110,31 @@ bas de l'écran, 0 au centre, +1 quand il sort par le haut). Elle est calculée 
 épinglée de l'accueil, c'est `ProjectsScroller` qui la pilote (`scroll="manual"`).
 Amplitudes réglables dans `globals.css` (`--mx`, `--my`, `--mr`, `--ms` de `.pg-move-1` à `-4`).
 
+### Formes propres à chaque projet — `src/components/ui/projectShapes.ts`
+Avec la prop `pattern={p.logo}`, `ProjectGradient` remplace les formes organiques par une
+famille de formes **unique au projet** (SVG dessinés dans `ShapeArt.tsx`, couleurs du projet) :
+
+| Projet    | Formes                                                        | Animation                      |
+| --------- | ------------------------------------------------------------- | ------------------------------ |
+| Limbo     | Sphères brillantes et bulles                                  | Flottent et respirent          |
+| Duo Play  | Rectangles pleins / au trait (lignes de table), barres        | Glissent d'un côté à l'autre   |
+| Cyberpunk | Triangles pleins, au trait et néon                            | Rotation + sursauts « glitch » |
+| PRP       | Hexagones et alvéoles                                         | Pivotent d'1/6 de tour, pulsent|
+| frog      | Orbites au trait : anneaux, pointillés, arcs, pastilles plates | Tournent en continu            |
+
+Les compositions sont générées par une graine (`seed`) : même rendu serveur / client, mais une
+composition différente par emplacement (`card`, `hero`, `pager`, `stage`). `count` règle le
+nombre de formes. Recettes (types, tailles, rotations, durées) dans `RECIPES`.
+Chaque forme bouge aussi au scroll via `--pg-c` (amplitudes propres à chaque forme).
+
+### Fond des pages projet — `src/components/project/ProjectAtmosphere.tsx`
+Sur `/work/[slug]`, les formes du projet défilent en fond **pendant toute la lecture** : du
+hero jusqu'à la navigation précédent / suivant, **sans le pied de page**. Calque « sticky »
+dans un conteneur de la hauteur du projet ; 14 formes défilent à des vitesses différentes
+(parallaxe), réapparaissent en boucle et tournent légèrement au scroll. Fond noir / teinte
+« deep » en thème sombre, crème légèrement teinté en thème clair (`.project-atmo` dans
+`globals.css`, opacité `--pa-alpha`). Figé si le visiteur préfère réduire les animations.
+
 ### Page About — `src/components/about/AboutAtmosphere.tsx`
 Fond dégradé noir / vert très sombre (version vert pâle en thème clair) et sphères qui
 traversent l'écran à des vitesses différentes au fil du scroll. Positions, tailles et

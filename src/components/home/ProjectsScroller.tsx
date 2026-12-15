@@ -204,6 +204,9 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
           <ProjectGradient
             key={p.slug}
             color={p.color}
+            pattern={p.logo}
+            count={12}
+            seed="stage"
             shade="left"
             data-stage-gradient={i}
             scroll="manual"

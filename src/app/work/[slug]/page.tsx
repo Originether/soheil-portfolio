@@ -7,6 +7,7 @@ import { ProjectWork } from "@/components/project/ProjectWork";
 import { ProjectConclusion } from "@/components/project/ProjectConclusion";
 import { ProjectPager } from "@/components/project/ProjectPager";
 import { ProjectSwitcher } from "@/components/project/ProjectSwitcher";
+import { ProjectAtmosphere } from "@/components/project/ProjectAtmosphere";
 
 export const dynamicParams = false;
 
@@ -39,11 +40,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <div data-project style={projectCssVars(project)}>
-      <ProjectHero project={project} index={index} />
-      <ProjectContext project={project} />
-      <ProjectWork project={project} />
-      <ProjectConclusion project={project} />
-      <ProjectPager project={project} />
+      {/* Formes du projet en fond, du hero jusqu'au pager (pied de page exclu) */}
+      <ProjectAtmosphere pattern={project.logo}>
+        <ProjectHero project={project} index={index} />
+        <ProjectContext project={project} />
+        <ProjectWork project={project} />
+        <ProjectConclusion project={project} />
+        <ProjectPager project={project} />
+      </ProjectAtmosphere>
       <ProjectSwitcher currentSlug={project.slug} />
     </div>
   );

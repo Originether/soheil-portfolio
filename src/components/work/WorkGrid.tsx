@@ -53,7 +53,7 @@ function Card({ project: p, index, feature, showFallback }: { project: Project; 
         aria-hidden
         className="absolute inset-0 -z-10 scale-[1.02] opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100"
       >
-        <ProjectGradient color={p.color} shade="bottom" />
+        <ProjectGradient color={p.color} pattern={p.logo} shade="bottom" />
       </span>
       <div className={cn("flex items-start justify-between gap-4", feature && "lg:absolute lg:inset-x-8 lg:top-8")}>
         <span className="text-eyebrow flex items-center gap-3">

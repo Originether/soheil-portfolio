@@ -23,7 +23,7 @@ export function ProjectPager({ project }: { project: Project }) {
           className="group relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden p-8 md:min-h-[24rem] md:p-12"
           style={{ background: "#000", color: p.color.onColor }}
         >
-          <ProjectGradient color={p.color} shade="left" className="-z-20" />
+          <ProjectGradient color={p.color} pattern={p.logo} seed="pager" shade="left" className="-z-20" />
           <span
             aria-hidden
             className="absolute inset-0 -z-10 bg-[radial-gradient(80%_80%_at_50%_120%,rgb(255_255_255/0.14),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
