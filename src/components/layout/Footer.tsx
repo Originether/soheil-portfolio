@@ -33,7 +33,7 @@ export function Footer() {
             </li>
             <li>
               <a className="inline-flex min-h-11 items-center hover:underline" href={profile.linkedin.url} target="_blank" rel="noreferrer">
-                LinkedIn ↗
+                LinkedIn
               </a>
             </li>
             <li>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { projects } from "@/data/projects";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { RevealLine, Reveal } from "@/components/ui/Reveal";
 
@@ -15,8 +14,7 @@ export default function WorkPage() {
     <div className="pb-24 pt-32 md:pb-36 md:pt-44">
       <header className="container-x grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <p className="text-eyebrow text-fg-subtle">Selection — {projects.length} projects</p>
-          <h1 className="text-display-xl mt-5">
+          <h1 className="text-display-xl">
             <RevealLine>My Work</RevealLine>
           </h1>
         </div>

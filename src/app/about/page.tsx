@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="outils" className="border-t border-line py-24 md:py-32">
         <div className="container-x grid gap-10 lg:grid-cols-12">
-          <SectionTitle id="outils" eyebrow="Toolbox" title="Tools" className="lg:col-span-4" />
+          <SectionTitle id="outils" title="Tools" className="lg:col-span-4" />
           <ul className="flex flex-wrap gap-2 lg:col-span-8 md:gap-3">
             {tools.map((t, i) => (
               <li key={t}>
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="parcours" className="border-t border-line py-24 md:py-32">
         <div className="container-x grid gap-10 lg:grid-cols-12">
-          <SectionTitle id="parcours" eyebrow="Education & experience" title="Journey" className="lg:col-span-4" />
+          <SectionTitle id="parcours" title="Journey" className="lg:col-span-4" />
           <ol className="relative lg:col-span-8">
             <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line md:left-[calc(9rem+5px)]" />
             {timeline.map((t, i) => (
@@ -72,7 +72,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="cta" className="border-t border-line py-24 md:py-36">
         <div className="container-x flex flex-col items-start gap-10 md:flex-row md:items-end md:justify-between">
-          <SectionTitle id="cta" eyebrow="What's next" title="Explore my work or start a conversation?" size="lg" className="max-w-3xl" />
+          <SectionTitle id="cta" title="Explore my work or start a conversation?" size="lg" className="max-w-3xl" />
           <Reveal className="flex flex-wrap gap-3" delay={0.1}>
             <LinkButton href="/work">My Work</LinkButton>
             <LinkButton href="/contact" variant="outline">

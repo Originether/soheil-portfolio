@@ -35,7 +35,6 @@ export function ContactList({ className }: { className?: string }) {
                 {...(it.external ? { target: "_blank", rel: "noreferrer" } : {})}
               >
                 {it.value}
-                {it.external && <span aria-hidden className="ml-1">↗</span>}
               </a>
             ) : (
               <span className="inline-flex min-h-11 items-center text-fg-muted">{it.value}</span>
@@ -53,7 +52,7 @@ export function ContactBlock() {
     <section aria-labelledby="contact-block-title" className="relative bg-bg py-24 md:py-36">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <SectionTitle id="contact-block-title" eyebrow="Contact" title="Let's work together" size="lg" />
+          <SectionTitle id="contact-block-title" title="Let's work together" size="lg" />
           <Reveal delay={0.1}>
             <p className="text-lead mt-8 max-w-xl text-fg-muted">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla.

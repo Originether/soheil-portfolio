@@ -158,9 +158,8 @@ export function Header() {
                         href={item.href}
                         onClick={close}
                         aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                        className="flex min-h-11 items-baseline gap-4 py-1 text-display-lg"
+                        className="flex min-h-11 items-baseline py-1 text-display-lg"
                       >
-                        <span className="text-eyebrow text-fg-subtle">0{i + 1}</span>
                         {item.label}
                       </TLink>
                     </motion.div>
@@ -181,7 +180,7 @@ export function Header() {
                   <a className="min-h-11 py-2" href={`mailto:${profile.email}`}>{profile.email}</a>
                   <a className="min-h-11 py-2" href={profile.phoneHref}>{profile.phone}</a>
                   <a className="min-h-11 py-2" href={profile.linkedin.url} target="_blank" rel="noreferrer">
-                    LinkedIn ↗
+                    LinkedIn
                   </a>
                 </div>
               </motion.div>

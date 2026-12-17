@@ -1,5 +1,4 @@
 import type { Project } from "@/data/projects";
-import { pad2 } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
@@ -7,28 +6,27 @@ export function ProjectContext({ project: p }: { project: Project }) {
   return (
     <section aria-labelledby="contexte" className="container-x py-24 md:py-36">
       <div className="grid gap-10 lg:grid-cols-12">
-        <SectionTitle id="contexte" eyebrow="01 — Introduction" title="Context" className="lg:col-span-4" />
+        <SectionTitle id="contexte" title="Context" className="lg:col-span-4" />
         <Reveal className="lg:col-span-7 lg:col-start-6">
           <p className="text-lead">{p.context}</p>
         </Reveal>
       </div>
 
       <div className="mt-20 grid gap-10 border-t border-line pt-14 md:mt-28 lg:grid-cols-12">
-        <SectionTitle eyebrow="What we aimed for" title="Objectives" size="sm" className="lg:col-span-4" />
-        <ol className="grid gap-x-8 lg:col-span-7 lg:col-start-6 sm:grid-cols-2">
+        <SectionTitle title="Objectives" size="sm" className="lg:col-span-4" />
+        <ul className="grid gap-x-8 lg:col-span-7 lg:col-start-6 sm:grid-cols-2">
           {p.objectives.map((o, i) => (
             <li key={i}>
-              <Reveal delay={i * 0.06} className="flex gap-4 border-t border-line py-5">
-                <span className="font-mono text-sm text-p-ink">{pad2(i + 1)}</span>
-                <span>{o}</span>
+              <Reveal delay={i * 0.06} className="border-t border-line py-5">
+                {o}
               </Reveal>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
 
       <div className="mt-20 grid gap-10 border-t border-line pt-14 md:mt-28 lg:grid-cols-12">
-        <SectionTitle eyebrow="Responsibilities" title="My role" size="sm" className="lg:col-span-4" />
+        <SectionTitle title="My role" size="sm" className="lg:col-span-4" />
         <Reveal className="lg:col-span-7 lg:col-start-6">
           <p className="text-fg-muted">{p.role}</p>
         </Reveal>

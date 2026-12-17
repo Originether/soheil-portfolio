@@ -6,7 +6,7 @@ import { projects, projectCssVars, type Project } from "@/data/projects";
 import { useCan3D } from "@/hooks/useCan3D";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useDeferredMount } from "@/hooks/useDeferredMount";
-import { cn, pad2 } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { TLink } from "@/components/layout/PageTransition";
 import { ProjectGradient } from "@/components/ui/ProjectGradient";
 import { projectGradientCss } from "@/lib/projectGradient";
@@ -17,7 +17,7 @@ import { workStore } from "./workStore";
 
 const WorkScene = dynamic(() => import("@/components/three/WorkScene"), { ssr: false });
 
-function Card({ project: p, index, feature, showFallback }: { project: Project; index: number; feature: boolean; showFallback: boolean }) {
+function Card({ project: p, feature, showFallback }: { project: Project; feature: boolean; showFallback: boolean }) {
   const slot = useCallback(
     (el: HTMLDivElement | null) => {
       if (el) workStore.slots.set(p.slug, el);
@@ -55,19 +55,6 @@ function Card({ project: p, index, feature, showFallback }: { project: Project; 
       >
         <ProjectGradient color={p.color} pattern={p.logo} shade="bottom" />
       </span>
-      <div className={cn("flex items-start justify-between gap-4", feature && "lg:absolute lg:inset-x-8 lg:top-8")}>
-        <span className="text-eyebrow flex items-center gap-3">
-          <span aria-hidden className="size-2.5 rounded-full" style={{ background: p.color.accent }} />
-          {pad2(index + 1)} — {p.year}
-        </span>
-        <span
-          aria-hidden
-          className="grid size-11 place-items-center rounded-full border border-current/25 transition-transform duration-500 group-hover:rotate-[-45deg]"
-        >
-          →
-        </span>
-      </div>
-
       {/* Emplacement du logo (rendu par le canvas partagé) */}
       <div
         className={cn(
@@ -95,6 +82,7 @@ function Card({ project: p, index, feature, showFallback }: { project: Project; 
         <div className="mt-5 flex flex-wrap gap-2">
           <Tag>{p.meta.role}</Tag>
           <Tag>{p.meta.duration}</Tag>
+          <Tag>{p.year}</Tag>
         </div>
       </div>
     </TLink>
@@ -115,7 +103,7 @@ export function WorkGrid() {
         {projects.map((p, i) => (
           <li key={p.slug} className={i === 0 ? "md:col-span-2" : undefined}>
             <Reveal delay={(i % 2) * 0.08}>
-              <Card project={p} index={i} feature={i === 0} showFallback={showFallback} />
+              <Card project={p} feature={i === 0} showFallback={showFallback} />
             </Reveal>
           </li>
         ))}

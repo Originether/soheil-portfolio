@@ -3,14 +3,13 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import type { Project } from "@/data/projects";
-import { pad2 } from "@/lib/utils";
 import { Media } from "@/components/ui/Media";
 import { Logo3D } from "@/components/three/Logo3D";
 import { ProjectGradient } from "@/components/ui/ProjectGradient";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function ProjectHero({ project: p, index }: { project: Project; index: number }) {
+export function ProjectHero({ project: p }: { project: Project }) {
   const ref = useRef<HTMLElement>(null);
   return (
     <section
@@ -43,15 +42,7 @@ export function ProjectHero({ project: p, index }: { project: Project; index: nu
       </div>
 
       <div className="container-x relative pb-28 pt-[min(90vw,28rem)] md:pb-24 lg:pt-40">
-        <motion.p
-          className="text-eyebrow"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-        >
-          Project {pad2(index + 1)} — {p.year}
-        </motion.p>
-        <h1 id="project-title" className="text-display-xl mt-4 max-w-4xl">
+        <h1 id="project-title" className="text-display-xl max-w-4xl">
           <span className="block overflow-hidden pb-[0.06em]">
             <motion.span
               className="block"
@@ -77,6 +68,10 @@ export function ProjectHero({ project: p, index }: { project: Project; index: nu
             <div>
               <dt className="text-eyebrow">Duration</dt>
               <dd className="mt-1">{p.meta.duration}</dd>
+            </div>
+            <div>
+              <dt className="text-eyebrow">Year</dt>
+              <dd className="mt-1">{p.year}</dd>
             </div>
             <div>
               <dt className="text-eyebrow">Tools</dt>

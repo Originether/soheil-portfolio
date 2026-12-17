@@ -15,8 +15,7 @@ export default function ContactPage() {
     <div className="pb-24 pt-32 md:pb-36 md:pt-44">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <p className="text-eyebrow text-fg-subtle">Contact</p>
-          <h1 className="text-display-xl mt-5">
+          <h1 className="text-display-xl">
             <RevealLine>Let&rsquo;s talk</RevealLine>
             <RevealLine delay={0.08} className="text-fg-muted">
               about your project

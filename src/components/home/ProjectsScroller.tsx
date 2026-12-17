@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { clamp, cn, mixHex, pad2, smoothstep } from "@/lib/utils";
+import { clamp, cn, mixHex, smoothstep } from "@/lib/utils";
 import { useLenis } from "@/components/layout/SmoothScroll";
 import { ProjectGradient } from "@/components/ui/ProjectGradient";
 import { ProjectPanel } from "./ProjectPanel";
@@ -234,7 +234,7 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
               key={p.slug}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`${pad2(i + 1)} — ${p.title}`}
+              aria-label={p.title}
               aria-current={active === i ? "step" : undefined}
               className="group flex min-h-11 min-w-11 items-center justify-end gap-3"
             >
@@ -259,16 +259,14 @@ export function ProjectsScroller({ showFallback }: { showFallback: boolean }) {
         </nav>
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-3 font-mono text-xs tracking-[0.14em] pinmode:flex"
+          className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center pinmode:flex"
         >
-          <span>{pad2(active + 1)}</span>
-          <span className="h-px w-16 bg-stage-ink/25">
+          <span className="h-px w-24 bg-stage-ink/25">
             <span
               className="block h-full bg-stage-ink transition-[width] duration-500"
               style={{ width: `${((active + 1) / N) * 100}%` }}
             />
           </span>
-          <span className="opacity-60">{pad2(N)}</span>
         </div>
       </div>
     </section>

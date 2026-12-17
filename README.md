@@ -151,6 +151,13 @@ Les polices sont chargées dans `src/app/layout.tsx` via `next/font` : **Raleway
 (`--font-display`, utilitaires `text-display-*`) et **Lato** pour tous les textes, y compris les
 libellés en capitales (`text-eyebrow`).
 
+### Parti pris éditorial
+Pour un rendu plus sobre : pas de flèches décoratives dans les boutons et les liens, pas de
+surtitres au-dessus des titres de section, aucune numérotation de section ou de liste
+(« 01 », « 02 / 05 »…) et pas de pastille de statut. Les petits libellés en capitales ne
+servent plus qu'aux informations utiles (Role, Duration, Year, Tools, Brief, Concept,
+colonnes du pied de page, champs de contact). `SectionTitle` n'accepte donc plus de surtitre.
+
 ---
 
 ## 5. Remplacer les médias

@@ -13,8 +13,7 @@ export function AboutHero() {
     <section ref={ref} aria-labelledby="about-title" className="container-x pt-32 md:pt-44">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="text-eyebrow text-fg-subtle">About</p>
-          <h1 id="about-title" className="text-display-xl mt-5">
+          <h1 id="about-title" className="text-display-xl">
             {["UX Designer,", "researcher", "& creative"].map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.06em]">
                 <motion.span

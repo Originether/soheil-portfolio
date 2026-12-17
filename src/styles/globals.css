@@ -246,16 +246,7 @@ html.lenis body {
   }
 }
 
-/* Indicateur de scroll */
-@keyframes scroll-cue {
-  0% { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(200%); }
-}
-.scroll-cue-bar {
-  animation: scroll-cue 1.8s var(--ease-in-out-quart) infinite;
-}
 @media (prefers-reduced-motion: reduce) {
-  .scroll-cue-bar { animation: none; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
   }

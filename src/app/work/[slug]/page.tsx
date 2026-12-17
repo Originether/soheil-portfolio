@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     <div data-project style={projectCssVars(project)}>
       {/* Formes du projet en fond, du hero jusqu'au pager (pied de page exclu) */}
       <ProjectAtmosphere pattern={project.logo}>
-        <ProjectHero project={project} index={index} />
+        <ProjectHero project={project} />
         <ProjectContext project={project} />
         <ProjectWork project={project} />
         <ProjectConclusion project={project} />

@@ -8,12 +8,12 @@ import { projectGradientCss } from "@/lib/projectGradient";
 export function ProjectPager({ project }: { project: Project }) {
   const { prev, next } = getAdjacentProjects(project.slug);
   const items = [
-    { p: prev, dir: "Previous project", arrow: "←" },
-    { p: next, dir: "Next project", arrow: "→" },
+    { p: prev, dir: "Previous project" },
+    { p: next, dir: "Next project" },
   ];
   return (
     <nav aria-label="Adjacent projects" className="grid md:grid-cols-2">
-      {items.map(({ p, dir, arrow }, i) => (
+      {items.map(({ p, dir }, i) => (
         <TLink
           key={dir}
           href={`/work/${p.slug}`}
@@ -28,11 +28,7 @@ export function ProjectPager({ project }: { project: Project }) {
             aria-hidden
             className="absolute inset-0 -z-10 bg-[radial-gradient(80%_80%_at_50%_120%,rgb(255_255_255/0.14),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           />
-          <span className="text-eyebrow flex items-center gap-3">
-            {i === 0 && <span aria-hidden>{arrow}</span>}
-            {dir}
-            {i === 1 && <span aria-hidden>{arrow}</span>}
-          </span>
+          <span className="text-eyebrow">{dir}</span>
           <span className="flex items-end justify-between gap-6">
             <span>
               <span className="text-display-lg block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">

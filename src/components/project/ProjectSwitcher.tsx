@@ -3,7 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects } from "@/data/projects";
-import { cn, pad2 } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { TLink } from "@/components/layout/PageTransition";
 import { projectGradientCss } from "@/lib/projectGradient";
@@ -112,7 +112,6 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
                               {p.subtitle}
                             </span>
                           </span>
-                          <span className={cn("font-mono text-xs", !active && "text-fg-subtle")}>{pad2(i + 1)}</span>
                         </TLink>
                       </motion.li>
                     );
@@ -129,15 +128,12 @@ export function ProjectSwitcher({ currentSlug }: { currentSlug: string }) {
             aria-controls={panelId}
             aria-haspopup="dialog"
             onClick={() => setOpen((v) => !v)}
-            className="flex min-h-12 items-center gap-3 rounded-full border border-line bg-glass py-1.5 pl-1.5 pr-5 text-sm text-fg shadow-lg backdrop-blur-xl transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="flex min-h-12 items-center gap-3 rounded-full border border-line bg-glass py-1.5 pl-1.5 pr-6 text-sm text-fg shadow-lg backdrop-blur-xl transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             <span className="grid size-9 place-items-center rounded-full p-1" style={{ background: current ? projectGradientCss(current.color) : undefined }}>
               {current && <LogoFallback logo={current.logo} palette={current.color} />}
             </span>
             <span className="font-medium">{open ? "Close" : "Projects"}</span>
-            <span className="font-mono text-xs text-fg-subtle">
-              {pad2(index + 1)}/{pad2(projects.length)}
-            </span>
           </button>
         </div>
       </div>

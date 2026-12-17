@@ -1,5 +1,4 @@
 import type { Project } from "@/data/projects";
-import { pad2 } from "@/lib/utils";
 import { LinkButton } from "@/components/ui/Button";
 import { LogoFallback } from "@/components/three/LogoFallback";
 import { ProjectGradient } from "@/components/ui/ProjectGradient";
@@ -17,7 +16,7 @@ function L({ children, className }: { children: React.ReactNode; className?: str
 type Props = { project: Project; index: number; total: number; showFallback: boolean };
 
 /** Panneau d'un projet dans le défilement de l'accueil. */
-export function ProjectPanel({ project: p, index, total, showFallback }: Props) {
+export function ProjectPanel({ project: p, index, showFallback }: Props) {
   return (
     <article
       aria-labelledby={`panel-${p.slug}-title`}
@@ -43,14 +42,6 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
 
         <div className="lg:order-1 lg:col-span-7">
           <L>
-            <p className="text-eyebrow flex items-center gap-3">
-              <span aria-hidden className="h-px w-10" style={{ background: p.color.accent }} />
-              <span>
-                {pad2(index + 1)} / {pad2(total)} · {p.year}
-              </span>
-            </p>
-          </L>
-          <L className="mt-4">
             <h3 id={`panel-${p.slug}-title`} className="text-display-lg">
               {p.title}
             </h3>
@@ -80,20 +71,17 @@ export function ProjectPanel({ project: p, index, total, showFallback }: Props) 
 
           <div className="mt-7">
             <L>
-              <h4 className="text-eyebrow">My 3 takeaways</h4>
+              <h4 className="text-eyebrow">Key takeaways</h4>
             </L>
-            <ol className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-4">
+            <ul className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-4">
               {p.learnings.map((l, i) => (
                 <li key={i}>
                   <L>
-                    <p className="flex gap-3 border-t border-current/25 pt-3 text-sm leading-relaxed">
-                      <span className="font-mono text-xs">{pad2(i + 1)}</span>
-                      {l}
-                    </p>
+                    <p className="border-t border-current/25 pt-3 text-sm leading-relaxed">{l}</p>
                   </L>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
 
           <L className="mt-9 pb-1">

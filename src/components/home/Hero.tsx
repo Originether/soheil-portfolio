@@ -53,16 +53,7 @@ export function Hero() {
         <HeroBackdrop media={profile.heroBackground} play={play} />
       <div className="container-x grid items-center gap-y-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-8 xl:col-span-7">
-          <motion.p
-            className="text-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-subtle"
-            initial={{ opacity: 0 }}
-            animate={play ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <span className="inline-block size-2 rounded-full bg-emerald-500" aria-hidden />
-            Portfolio — {profile.availability}
-          </motion.p>
-          <h1 id="hero-title" className="text-display-xl mt-6">
+          <h1 id="hero-title" className="text-display-xl">
             <Line delay={0.25} play={play}>{profile.name}</Line>
             <Line delay={0.38} play={play} className="text-fg-muted">
               — {profile.role}
@@ -81,7 +72,6 @@ export function Hero() {
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-fg px-6 text-sm font-medium text-bg transition-colors hover:bg-fg/85"
               >
                 View projects
-                <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
               </a>
               <LinkButton href="/contact" variant="outline">
                 Get in touch
@@ -110,15 +100,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Indicateur de scroll */}
-      <div className="container-x flex justify-center py-14 md:justify-start">
-        <a href="#projets" className="group flex min-h-11 items-center gap-4 text-fg-muted hover:text-fg">
-          <span className="relative block h-10 w-px overflow-hidden bg-line" aria-hidden>
-            <span className="scroll-cue-bar absolute inset-x-0 top-0 h-1/2 bg-fg" />
-          </span>
-          <span className="text-eyebrow">Scroll — 5 projects</span>
-        </a>
-      </div>
+      <div className="pb-16 md:pb-24" aria-hidden />
     </section>
   );
 }
