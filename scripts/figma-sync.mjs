@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+/**
+ * Synchronisation Figma → portfolio.
+ *
+ *   FIGMA_TOKEN=… FIGMA_FILE=<lien ou clé du fichier> npm run figma:sync
+ *
+ * Parcourt le fichier Figma et relève chaque calque dont le nom commence par « # » :
+ *   - calque texte  « #projects.limbo.title »    → le texte remplace le titre du projet ;
+ *   - calque image  « #projects.limbo.heroMedia » → l'image est exportée (WebP optimisé)
+ *     dans public/media/figma/ et remplace le média ;
+ *   - calque texte contenant un lien vers une vidéo (.mp4, .webm, .mov) ou un chemin
+ *     « /media/… » → la vidéo remplace le média.
+ * Le résultat est écrit dans src/data/figma.generated.json (appliqué par src/data/figma.ts).
+ * Les calques masqués sont ignorés. Conventions complètes : FIGMA.md.
+ *
+ * Options :
+ *   --if-changed  ne fait rien si le fichier Figma n'a pas changé depuis la dernière synchro
+ *   --dry         affiche les changements sans rien écrire
+ */
+import { createHash } from "node:crypto";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT_JSON = path.join(ROOT, "src/data/figma.generated.json");
+const MEDIA_DIR = path.join(ROOT, "public/media/figma");
+const MEDIA_URL = "/media/figma";
+const API = (process.env.FIGMA_API_URL || "https://api.figma.com").replace(/\/$/, "");
+const MAX_WIDTH = 2400;
+const SCHEMA_FILE = path.join(ROOT, "scripts/figma-schema.json");
+
+const args = new Set(process.argv.slice(2));
+const DRY = args.has("--dry");
+const IF_CHANGED = args.has("--if-changed");
+
+function fail(msg) {
+  console.error(`\n✗ ${msg}\n`);
+  process.exit(1);
+}
+
+/** Accepte la clé seule ou un lien figma.com/design/<clé>/… (ou /file/). */
+function fileKeyFrom(input) {
+  if (!input) return null;
+  const m = input.match(/figma\.com\/(?:design|file|proto)\/([A-Za-z0-9]+)/);
+  return m ? m[1] : input.trim();
+}
+
+const TOKEN = process.env.FIGMA_TOKEN;
+const FILE_KEY = fileKeyFrom(process.env.FIGMA_FILE || process.env.FIGMA_FILE_KEY);
+if (!TOKEN) fail("FIGMA_TOKEN manquant (jeton d'accès personnel Figma, lecture seule suffit).");
+if (!FILE_KEY) fail("FIGMA_FILE manquant (lien ou clé du fichier Figma).");
+
+async function api(pathname) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${API}${pathname}`, { headers: { "X-Figma-Token": TOKEN } });
+    if (res.status === 429 && attempt < 4) {
+      const wait = Number(res.headers.get("retry-after") || 2 ** attempt * 5);
+      console.log(`  Figma demande de patienter ${wait}s…`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+      continue;
+    }
+    if (res.status === 403) fail("Accès refusé par Figma : vérifiez le jeton (scope « file_content:read ») et l'accès au fichier.");
+    if (res.status === 404) fail("Fichier Figma introuvable : vérifiez le lien.");
+    if (!res.ok) fail(`Erreur Figma ${res.status} sur ${pathname} : ${(await res.text()).slice(0, 300)}`);
+    return res.json();
+  }
+}
+
+async function readPrevious() {
+  try {
+    return JSON.parse(await readFile(OUT_JSON, "utf8"));
+  } catch {
+    return { values: {} };
+  }
+}
+
+/** « #projects.limbo.title  (note libre) » → « projects.limbo.title » */
+function keyOf(name) {
+  const m = name.trim().match(/^#([A-Za-z0-9_\-.]+)/);
+  if (!m) return null;
+  return m[1].replace(/^\.+|\.+$/g, "");
+}
+
+const VIDEO_RE = /^(https?:\/\/\S+|\/\S+)\.(mp4|webm|mov|m4v)(\?\S*)?$/i;
+const PATH_RE = /^\/(media|cards)\/\S+$/;
+
+/** Parcourt l'arbre et relève les calques « # ». */
+function collect(node, found, warnings, trail = []) {
+  if (node.visible === false) return;
+  const key = node.name ? keyOf(node.name) : null;
+  const where = [...trail, node.name].filter(Boolean).join(" › ");
+  if (key) {
+    if (found.has(key)) warnings.push(`« #${key} » apparaît plusieurs fois : seul le premier calque est utilisé (${where}).`);
+    else found.set(key, { node, where });
+    // Un calque image peut contenir d'autres calques « # » (légende…) : on continue.
+  }
+  for (const child of node.children ?? []) collect(child, found, warnings, node.type === "CANVAS" ? [node.name] : trail);
+}
+
+/** Type attendu pour une clé (« text », « list », « media ») d'après scripts/figma-schema.json. */
+let schema = {};
+const kindOf = (key) => schema[key.replace(/\.\d+(?=\.|$)/g, ".*")];
+
+/** Valeur d'un calque texte, ou `undefined` s'il faut l'ignorer. */
+function textValue(key, node, warnings) {
+  const text = (node.characters ?? "").replace(/\u2028|\u2029/g, "\n").replace(/\r\n?/g, "\n").trim();
+  if (kindOf(key) !== "media") return text;
+  // Média décrit par un lien : vidéo (.mp4…) ou fichier déposé dans /public.
+  if (VIDEO_RE.test(text)) return { type: "video", src: text, ready: true };
+  if (PATH_RE.test(text)) return { type: /\.(mp4|webm|mov|m4v)$/i.test(text) ? "video" : "image", src: text, ready: true };
+  if (text && !/^paste the video link/i.test(text)) {
+    warnings.push(`« #${key} » attend une image ou un lien vidéo (.mp4, .webm, .mov) : texte ignoré.`);
+  }
+  return undefined;
+}
+
+/** Le calque (ou un de ses enfants) contient-il une image ? Sinon c'est un emplacement vide. */
+const hasImage = (n) => (n.fills ?? []).some((f) => f.type === "IMAGE" && f.visible !== false) || (n.children ?? []).some(hasImage);
+
+const slugOf = (key) => key.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+
+async function download(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`téléchargement impossible (${res.status})`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function main() {
+  const previous = await readPrevious();
+  try {
+    schema = JSON.parse(await readFile(SCHEMA_FILE, "utf8"));
+  } catch {
+    fail("scripts/figma-schema.json introuvable : lancez d'abord `npm run figma:template`.");
+  }
+
+  console.log(`→ Lecture du fichier Figma ${FILE_KEY}…`);
+  if (IF_CHANGED) {
+    const head = await api(`/v1/files/${FILE_KEY}?depth=1`);
+    if (head.version && head.version === previous.version) {
+      console.log("✓ Aucun changement dans Figma depuis la dernière synchronisation.");
+      return;
+    }
+  }
+  const file = await api(`/v1/files/${FILE_KEY}?geometry=omit`);
+
+  const found = new Map();
+  const warnings = [];
+  collect(file.document, found, warnings);
+  if (found.size === 0) {
+    warnings.push("Aucun calque nommé « #… » dans ce fichier : rien à synchroniser (voir FIGMA.md).");
+  }
+
+  const values = {};
+  const imageNodes = []; // { key, node, where }
+  for (const [key, { node, where }] of found) {
+    if (!kindOf(key)) warnings.push(`« #${key} » ne correspond à aucun contenu connu (faute de frappe ?) — ${where}. Il est appliqué tel quel.`);
+    if (node.type === "TEXT") {
+      const v = textValue(key, node, warnings);
+      if (v !== undefined) values[key] = v;
+    } else {
+      if (kindOf(key) && kindOf(key) !== "media") {
+        warnings.push(`« #${key} » attend du texte : utilisez un calque texte — ${where}.`);
+        continue;
+      }
+      if ((node.fills ?? []).some((f) => f.type === "VIDEO" && f.visible !== false)) {
+        warnings.push(
+          `« #${key} » contient une vidéo Figma : l'API Figma ne permet pas de la télécharger. ` +
+            "Remplacez-la par un calque texte contenant le lien de la vidéo (voir FIGMA.md).",
+        );
+        continue;
+      }
+      if (!hasImage(node)) continue; // emplacement encore vide : on garde le média du code
+      imageNodes.push({ key, node, where });
+    }
+  }
+
+  // ---- Images -------------------------------------------------------------
+  const written = new Set();
+  if (imageNodes.length) {
+    console.log(`→ Export de ${imageNodes.length} image(s)…`);
+    // Image d'origine quand le calque est un simple rectangle rempli d'une image
+    // (meilleure qualité) ; rendu du calque sinon (cadre composé, recadrage…).
+    const fillOnly = (n) => !n.children?.length && (n.fills ?? []).filter((f) => f.visible !== false).length === 1 && n.fills.find((f) => f.visible !== false)?.type === "IMAGE";
+    const originals = imageNodes.some(({ node }) => fillOnly(node)) ? (await api(`/v1/files/${FILE_KEY}/images`)).meta?.images ?? {} : {};
+    const toRender = imageNodes.filter(({ node }) => !fillOnly(node) || !originals[node.fills.find((f) => f.type === "IMAGE").imageRef]);
+    const rendered = {};
+    for (let i = 0; i < toRender.length; i += 40) {
+      const ids = toRender.slice(i, i + 40).map(({ node }) => node.id).join(",");
+      Object.assign(rendered, (await api(`/v1/images/${FILE_KEY}?ids=${encodeURIComponent(ids)}&format=png&scale=2`)).images ?? {});
+    }
+
+    if (!DRY) await mkdir(MEDIA_DIR, { recursive: true });
+    for (const { key, node, where } of imageNodes) {
+      const ref = fillOnly(node) ? node.fills.find((f) => f.type === "IMAGE").imageRef : null;
+      const url = (ref && originals[ref]) || rendered[node.id];
+      if (!url) {
+        warnings.push(`« #${key} » : Figma n'a pas pu exporter ce calque (vide ou invisible ?) — ${where}.`);
+        continue;
+      }
+      try {
+        const buf = await download(url);
+        const out = await sharp(buf).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        const name = `${slugOf(key)}-${createHash("sha1").update(out).digest("hex").slice(0, 8)}.webp`;
+        if (!DRY) await writeFile(path.join(MEDIA_DIR, name), out);
+        written.add(name);
+        const src = `${MEDIA_URL}/${name}`;
+        const last = key.split(".").pop();
+        values[key] = last === "src" || last === "poster" ? src : { type: "image", src, ready: true };
+      } catch (e) {
+        warnings.push(`« #${key} » : ${e.message}.`);
+      }
+    }
+  }
+
+  // ---- Bilan ----------------------------------------------------------------
+  const before = previous.values ?? {};
+  const sorted = Object.fromEntries(Object.keys(values).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((k) => [k, values[k]]));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const added = Object.keys(sorted).filter((k) => !(k in before));
+  const changed = Object.keys(sorted).filter((k) => k in before && !same(before[k], sorted[k]));
+  const removed = Object.keys(before).filter((k) => !(k in sorted));
+
+  for (const w of warnings) console.warn(`  ⚠ ${w}`);
+  console.log(`\n${found.size} calque(s) « # » trouvés dans « ${file.name} ».`);
+  for (const k of added) console.log(`  + ${k}`);
+  for (const k of changed) console.log(`  ~ ${k}`);
+  for (const k of removed) console.log(`  − ${k} (retour à la valeur du code)`);
+  if (!added.length && !changed.length && !removed.length) console.log("  Aucun changement de contenu.");
+
+  if (DRY) {
+    console.log("\n(--dry : rien n'a été écrit)");
+    return;
+  }
+
+  // Supprime les images Figma qui ne servent plus.
+  try {
+    for (const f of await readdir(MEDIA_DIR)) if (!written.has(f)) await rm(path.join(MEDIA_DIR, f));
+  } catch {
+    /* dossier absent */
+  }
+
+  const output = { fileKey: FILE_KEY, fileName: file.name, version: file.version, lastModified: file.lastModified, values: sorted };
+  await writeFile(OUT_JSON, `${JSON.stringify(output, null, 2)}\n`);
+  console.log(`\n✓ ${path.relative(ROOT, OUT_JSON)} mis à jour.`);
+}
+
+main().catch((e) => fail(e.stack || String(e)));

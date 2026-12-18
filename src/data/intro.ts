@@ -1,3 +1,5 @@
+import { applyFigma } from "./figma";
+
 /**
  * Textes de l'écran d'introduction.
  * Chaque élément de `lines` est révélé l'un après l'autre (une phrase courte par ligne).
@@ -42,3 +44,7 @@ export const introLabels = {
   skip: "Skip intro",
   progressLabel: "Loading the portfolio",
 };
+
+// Contenu modifié depuis Figma (calques « #intro.… » et « #introLabels.… »).
+applyFigma(introBoxes, "intro");
+applyFigma(introLabels, "introLabels");

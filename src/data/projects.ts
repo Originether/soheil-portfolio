@@ -10,6 +10,7 @@
  * ============================================================================
  */
 import type { CSSProperties } from "react";
+import { applyFigma } from "./figma";
 
 export type MediaType = "image" | "video" | "photo" | "render";
 export type MediaRatio = "16/9" | "4/3" | "3/2" | "1/1" | "4/5" | "3/4" | "16/10" | "21/9" | "9/16";
@@ -496,7 +497,10 @@ const FROG: Project = {
 };
 
 /** Ordre d'affichage des projets (accueil, My Work, navigation). */
-export const projects: Project[] = [LIMBO, DUO_PLAY, CYBERPUNK, PRP, FROG];
+export const projects: Project[] = [LIMBO, DUO_PLAY, CYBERPUNK, PRP, FROG].map((p) =>
+  // Contenu modifié depuis Figma (calques « #projects.<slug>.… ») — voir FIGMA.md.
+  applyFigma(p, `projects.${p.slug}`),
+);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

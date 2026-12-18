@@ -1,0 +1,88 @@
+# Synchronisation Figma → portfolio (voir FIGMA.md).
+# Vérifie régulièrement si le fichier Figma a changé ; si oui, met à jour le contenu,
+# vérifie que le site se construit, puis commite. L'hébergeur (Vercel, Netlify…)
+# relié au dépôt redéploie automatiquement le site après ce commit.
+#
+# À configurer dans GitHub › Settings › Secrets and variables › Actions :
+#   - secret   FIGMA_TOKEN : jeton d'accès personnel Figma (lecture du contenu des fichiers)
+#   - variable FIGMA_FILE  : lien du fichier Figma
+name: Figma → portfolio
+
+on:
+  # Bouton « Run workflow » dans l'onglet Actions : synchro immédiate.
+  workflow_dispatch:
+  # Toutes les 30 minutes, de 7 h à 23 h (heure de Paris, environ).
+  schedule:
+    - cron: "*/30 6-22 * * *"
+  # Déclenchement externe possible (API GitHub « repository_dispatch »).
+  repository_dispatch:
+    types: [figma-update]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: figma-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Vérification légère avant d'installer quoi que ce soit.
+      - name: Le fichier Figma a-t-il changé ?
+        id: check
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FILE: ${{ vars.FIGMA_FILE }}
+        run: |
+          if [ -z "$FIGMA_TOKEN" ] || [ -z "$FIGMA_FILE" ]; then
+            echo "::error::Ajoutez le secret FIGMA_TOKEN et la variable FIGMA_FILE (voir FIGMA.md)."
+            exit 1
+          fi
+          KEY=$(echo "$FIGMA_FILE" | sed -E 's#.*figma\.com/(design|file|proto)/([A-Za-z0-9]+).*#\2#')
+          REMOTE=$(curl -sf -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/files/$KEY?depth=1" | jq -r '.version')
+          LOCAL=$(jq -r '.version // ""' src/data/figma.generated.json)
+          echo "Figma : $REMOTE — dernière synchro : $LOCAL"
+          if [ "$REMOTE" = "$LOCAL" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        if: steps.check.outputs.changed == 'true'
+        run: npm ci
+
+      - name: Synchronisation du contenu
+        if: steps.check.outputs.changed == 'true'
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FILE: ${{ vars.FIGMA_FILE }}
+        run: npm run figma:sync
+
+      - name: Vérification du site (build)
+        if: steps.check.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Commit
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git add src/data/figma.generated.json public/media/figma
+          if git diff --cached --quiet; then
+            echo "Aucun contenu modifié."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Contenu mis à jour depuis Figma"
+          git push

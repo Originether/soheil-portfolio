@@ -50,6 +50,10 @@ Le site est servi sur http://localhost:3000.
 
 ## 3. Modifier les textes
 
+> **Depuis Figma** : textes, images et vidéos peuvent aussi être modifiés directement dans
+> un fichier Figma, et le site se met à jour automatiquement. Mode d'emploi :
+> [FIGMA.md](FIGMA.md). Les valeurs venant de Figma sont prioritaires sur celles du code.
+
 ### Projets — `src/data/projects.ts`
 Chaque projet est un objet `Project` du tableau `projects` (l'ordre du tableau = l'ordre d'affichage) :
 

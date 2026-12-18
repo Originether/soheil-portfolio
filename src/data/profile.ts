@@ -5,6 +5,7 @@
  * ============================================================================
  */
 import type { Media } from "./projects";
+import { applyFigma } from "./figma";
 
 export const profile = {
   name: "Soheil Sharshar",
@@ -161,3 +162,9 @@ export const timeline: TimelineItem[] = [
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.",
   },
 ];
+
+// Contenu modifié depuis Figma (calques « #profile.… », « #skills.… », « #tools », « #timeline.… »).
+applyFigma(profile, "profile");
+applyFigma(skills, "skills");
+applyFigma(tools, "tools");
+applyFigma(timeline, "timeline");
