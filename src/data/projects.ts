@@ -80,6 +80,8 @@ export type Project = {
   stats: Stat[];
   /** Page projet : « Mes travaux ». */
   workBlocks: WorkBlock[];
+  /** Images supplémentaires (galerie en fin de « My work ») — ajoutées depuis Figma. */
+  extraImages?: Media[];
   /** Page projet : galerie des rendus finaux. */
   renders: Media[];
   conclusion: string;

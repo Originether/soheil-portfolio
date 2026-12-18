@@ -41,7 +41,7 @@ export function ProjectHero({ project: p }: { project: Project }) {
         />
       </div>
 
-      <div className="container-x relative pb-28 pt-[min(90vw,28rem)] md:pb-24 lg:pt-40">
+      <div className="container-x relative sec-b-28 pt-[min(90vw,28rem)] md:sec-b-24 lg:sec-t-40">
         <h1 id="project-title" className="text-display-xl max-w-4xl">
           <span className="block overflow-hidden pb-[0.06em]">
             <motion.span
@@ -59,23 +59,23 @@ export function ProjectHero({ project: p }: { project: Project }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.55, ease }}
         >
-          <p className="text-lead mt-4 max-w-2xl">{p.subtitle}</p>
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-current/20 pt-6 text-sm">
+          <p className="text-lead txt-mt-4 max-w-2xl">{p.subtitle}</p>
+          <dl className="blk-mt-8 flex flex-wrap el-gap-x-10 el-gap-y-4 border-t border-current/20 pt-6 text-sm">
             <div>
               <dt className="text-eyebrow">Role</dt>
-              <dd className="mt-1">{p.meta.role}</dd>
+              <dd className="txt-mt-1">{p.meta.role}</dd>
             </div>
             <div>
               <dt className="text-eyebrow">Duration</dt>
-              <dd className="mt-1">{p.meta.duration}</dd>
+              <dd className="txt-mt-1">{p.meta.duration}</dd>
             </div>
             <div>
               <dt className="text-eyebrow">Year</dt>
-              <dd className="mt-1">{p.year}</dd>
+              <dd className="txt-mt-1">{p.year}</dd>
             </div>
             <div>
               <dt className="text-eyebrow">Tools</dt>
-              <dd className="mt-1 flex flex-wrap gap-2">
+              <dd className="txt-mt-1 flex flex-wrap gap-2">
                 {p.meta.tools.map((t) => (
                   <span key={t} className="rounded-full border border-current/25 px-2.5 py-0.5 text-xs">
                     {t}

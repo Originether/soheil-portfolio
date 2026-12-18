@@ -40,7 +40,7 @@ function Field({
           <motion.p
             id={`${id}-error`}
             role="alert"
-            className="mt-2 flex items-center gap-2 text-sm text-red-700 dark:text-red-400"
+            className="txt-mt-2 flex items-center gap-2 text-sm text-red-700 dark:text-red-400"
             initial={{ opacity: 0, y: -4, height: 0 }}
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -4, height: 0 }}
@@ -99,7 +99,7 @@ export function ContactForm() {
           <motion.div
             key="success"
             role="status"
-            className="flex min-h-[28rem] flex-col items-start justify-center gap-6 rounded-3xl border border-line bg-bg-elev p-8 md:p-12"
+            className="flex min-h-[28rem] flex-col items-start justify-center el-gap-6 rounded-3xl border border-line bg-bg-elev p-8 md:p-12"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -131,7 +131,7 @@ export function ContactForm() {
             </motion.svg>
             <div>
               <h2 className="text-display-sm">Message sent</h2>
-              <p className="mt-3 max-w-md text-fg-muted">
+              <p className="txt-mt-3 max-w-md text-fg-muted">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Thank you, I&rsquo;ll get back to you shortly.
               </p>
             </div>
@@ -148,13 +148,13 @@ export function ContactForm() {
             key="form"
             noValidate
             onSubmit={handleSubmit(onSubmit)}
-            className="grid gap-5"
+            className="grid el-gap-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             aria-busy={isSubmitting}
           >
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid el-gap-5 sm:grid-cols-2">
               <Field id={id("name")} label="Name" error={errors.name?.message}>
                 <input
                   {...register("name")}
@@ -177,7 +177,7 @@ export function ContactForm() {
                 />
               </Field>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid el-gap-5 sm:grid-cols-2">
               <Field id={id("company")} label="Company" optional error={errors.company?.message}>
                 <input
                   {...register("company")}
@@ -229,7 +229,7 @@ export function ContactForm() {
               <input {...register("website")} id={id("website")} type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="flex flex-col-reverse items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col-reverse items-start el-gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-fg-subtle">* Required fields. Your details are only used to reply to you.</p>
               <button
                 type="submit"

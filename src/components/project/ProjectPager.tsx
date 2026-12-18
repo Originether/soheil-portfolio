@@ -29,12 +29,12 @@ export function ProjectPager({ project }: { project: Project }) {
             className="absolute inset-0 -z-10 bg-[radial-gradient(80%_80%_at_50%_120%,rgb(255_255_255/0.14),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           />
           <span className="text-eyebrow">{dir}</span>
-          <span className="flex items-end justify-between gap-6">
+          <span className="flex items-end justify-between el-gap-6">
             <span>
               <span className="text-display-lg block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
                 {p.title}
               </span>
-              <span className="mt-2 block">{p.subtitle}</span>
+              <span className="txt-mt-2 block">{p.subtitle}</span>
             </span>
             <span className="hidden size-24 shrink-0 transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110 sm:block">
               <LogoFallback logo={p.logo} palette={p.color} />

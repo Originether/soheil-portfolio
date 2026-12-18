@@ -6,14 +6,14 @@ import { LogoMark } from "./LogoMark";
 export function Footer() {
   return (
     <footer className="relative border-t border-line bg-bg">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12 md:py-20">
+      <div className="container-x grid el-gap-12 sec-y-16 md:grid-cols-12 md:sec-y-20">
         <div className="md:col-span-5">
           <LogoMark className="h-8 w-auto" />
-          <p className="mt-6 max-w-sm text-fg-muted">{profile.footerNote}</p>
+          <p className="txt-mt-6 max-w-sm text-fg-muted">{profile.footerNote}</p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
           <p className="text-eyebrow text-fg-subtle">Navigation</p>
-          <ul className="mt-4 flex flex-col">
+          <ul className="txt-mt-4 flex flex-col">
             {navItems.map((n) => (
               <li key={n.href}>
                 <TLink href={n.href} className="inline-flex min-h-11 items-center hover:underline">
@@ -25,7 +25,7 @@ export function Footer() {
         </nav>
         <div className="md:col-span-4">
           <p className="text-eyebrow text-fg-subtle">Contact</p>
-          <ul className="mt-4 flex flex-col">
+          <ul className="txt-mt-4 flex flex-col">
             <li>
               <a className="inline-flex min-h-11 items-center break-all hover:underline" href={`mailto:${profile.email}`}>
                 {profile.email}

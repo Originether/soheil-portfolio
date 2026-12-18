@@ -19,7 +19,7 @@ export default function AboutPage() {
     <AboutAtmosphere>
       <AboutHero />
 
-      <section aria-label="Manifesto" className="container-x pt-32 md:pt-44">
+      <section aria-label="Manifesto" className="container-x sec-t-32 md:sec-t-44">
         <Reveal>
           <blockquote className="text-display-md max-w-5xl">
             <span aria-hidden className="text-fg-subtle">“</span>
@@ -31,8 +31,8 @@ export default function AboutPage() {
 
       <Skills />
 
-      <section aria-labelledby="outils" className="border-t border-line py-24 md:py-32">
-        <div className="container-x grid gap-10 lg:grid-cols-12">
+      <section aria-labelledby="outils" className="border-t border-line sec-y-24 md:sec-y-32">
+        <div className="container-x grid el-gap-10 lg:grid-cols-12">
           <SectionTitle id="outils" title="Tools" className="lg:col-span-4" />
           <ul className="flex flex-wrap gap-2 lg:col-span-8 md:gap-3">
             {tools.map((t, i) => (
@@ -48,21 +48,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="parcours" className="border-t border-line py-24 md:py-32">
-        <div className="container-x grid gap-10 lg:grid-cols-12">
+      <section aria-labelledby="parcours" className="border-t border-line sec-y-24 md:sec-y-32">
+        <div className="container-x grid el-gap-10 lg:grid-cols-12">
           <SectionTitle id="parcours" title="Journey" className="lg:col-span-4" />
           <ol className="relative lg:col-span-8">
             <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line md:left-[calc(9rem+5px)]" />
             {timeline.map((t, i) => (
-              <li key={i} className="relative grid gap-2 pb-12 pl-8 last:pb-0 md:grid-cols-[9rem_1fr] md:gap-8 md:pl-0">
+              <li key={i} className="relative grid gap-2 pb-12 pl-8 last:pb-0 md:grid-cols-[9rem_1fr] md:el-gap-8 md:pl-0">
                 <span aria-hidden className="absolute left-0 top-1.5 size-[11px] rounded-full border-2 border-bg bg-fg md:left-36" />
                 <Reveal y={16}>
                   <p className="font-mono text-sm text-fg-subtle">{t.period}</p>
                 </Reveal>
                 <Reveal y={16} delay={0.06} className="md:pl-8">
                   <h3 className="text-display-sm">{t.title}</h3>
-                  <p className="mt-1 text-sm text-fg-subtle">{t.place}</p>
-                  <p className="mt-3 max-w-xl text-fg-muted">{t.text}</p>
+                  <p className="txt-mt-1 text-sm text-fg-subtle">{t.place}</p>
+                  <p className="txt-mt-3 max-w-xl text-fg-muted">{t.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -70,8 +70,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cta" className="border-t border-line py-24 md:py-36">
-        <div className="container-x flex flex-col items-start gap-10 md:flex-row md:items-end md:justify-between">
+      <section aria-labelledby="cta" className="border-t border-line sec-y-24 md:sec-y-36">
+        <div className="container-x flex flex-col items-start el-gap-10 md:flex-row md:items-end md:justify-between">
           <SectionTitle id="cta" title="Explore my work or start a conversation?" size="lg" className="max-w-3xl" />
           <Reveal className="flex flex-wrap gap-3" delay={0.1}>
             <LinkButton href="/work">My Work</LinkButton>

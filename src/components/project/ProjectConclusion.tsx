@@ -6,10 +6,10 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 export function ProjectConclusion({ project: p }: { project: Project }) {
   const [first, ...rest] = p.renders;
   return (
-    <section aria-labelledby="conclusion" className="border-t border-line py-24 md:py-36">
+    <section aria-labelledby="conclusion" className="border-t border-line sec-y-24 md:sec-y-36">
       <div className="container-x">
         <SectionTitle title="Final renders" size="lg" />
-        <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
+        <div className="blk-mt-14 grid el-gap-4 md:blk-mt-20 md:grid-cols-2 md:el-gap-6">
           {first && (
             <Reveal className="md:col-span-2">
               <Media media={first} parallax sizes="100vw" />
@@ -22,14 +22,14 @@ export function ProjectConclusion({ project: p }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-24 grid gap-10 md:mt-36 lg:grid-cols-12">
+        <div className="blk-mt-24 grid el-gap-10 md:blk-mt-36 lg:grid-cols-12">
           <SectionTitle id="conclusion" title="Conclusion" className="lg:col-span-4" />
           <Reveal className="lg:col-span-7 lg:col-start-6">
             <p className="text-lead">{p.conclusion}</p>
           </Reveal>
         </div>
 
-        <div className="mt-20 grid gap-10 border-t border-line pt-14 md:mt-28 lg:grid-cols-12">
+        <div className="blk-mt-20 grid el-gap-10 border-t border-line sec-t-14 md:blk-mt-28 lg:grid-cols-12">
           <SectionTitle title="What I learned" size="sm" className="lg:col-span-4" />
           <ul className="lg:col-span-7 lg:col-start-6">
             {p.takeaways.map((t, i) => (

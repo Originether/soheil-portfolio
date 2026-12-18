@@ -25,7 +25,7 @@ export function ContactList({ className }: { className?: string }) {
   return (
     <dl className={className}>
       {items.map((it) => (
-        <div key={it.label} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-line py-4 sm:grid-cols-[10rem_1fr]">
+        <div key={it.label} className="grid grid-cols-[7.5rem_1fr] items-baseline el-gap-4 border-t border-line py-4 sm:grid-cols-[10rem_1fr]">
           <dt className="text-eyebrow text-fg-subtle">{it.label}</dt>
           <dd className="min-w-0 break-words">
             {it.href ? (
@@ -49,15 +49,15 @@ export function ContactList({ className }: { className?: string }) {
 /** Bloc contact final de l'accueil. */
 export function ContactBlock() {
   return (
-    <section aria-labelledby="contact-block-title" className="relative bg-bg py-24 md:py-36">
-      <div className="container-x grid gap-12 lg:grid-cols-12">
+    <section aria-labelledby="contact-block-title" className="relative bg-bg sec-y-24 md:sec-y-36">
+      <div className="container-x grid el-gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <SectionTitle id="contact-block-title" title="Let's work together" size="lg" />
           <Reveal delay={0.1}>
-            <p className="text-lead mt-8 max-w-xl text-fg-muted">
+            <p className="text-lead blk-mt-8 max-w-xl text-fg-muted">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="blk-mt-10 flex flex-wrap gap-3">
               <LinkButton href="/contact">Write a message</LinkButton>
               <LinkButton href="/about" variant="outline">
                 Learn more

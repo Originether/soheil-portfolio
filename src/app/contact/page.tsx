@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pb-24 pt-32 md:pb-36 md:pt-44">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div className="sec-b-24 sec-t-32 md:sec-b-36 md:sec-t-44">
+      <div className="container-x grid gap-14 lg:grid-cols-12 lg:el-gap-10">
         <div className="lg:col-span-5">
           <h1 className="text-display-xl">
             <RevealLine>Let&rsquo;s talk</RevealLine>
@@ -22,10 +22,10 @@ export default function ContactPage() {
             </RevealLine>
           </h1>
           <Reveal delay={0.2}>
-            <p className="text-lead mt-8 max-w-md text-fg-muted">
+            <p className="text-lead blk-mt-8 max-w-md text-fg-muted">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur.
             </p>
-            <ContactList className="mt-12 border-b border-line" />
+            <ContactList className="blk-mt-12 border-b border-line" />
           </Reveal>
         </div>
         <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10" delay={0.15}>

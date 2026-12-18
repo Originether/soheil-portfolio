@@ -11,7 +11,7 @@ type Props = {
 
 export function SectionTitle({ title, as: Tag = "h2", size = "md", className, id }: Props) {
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div className={cn("flex flex-col el-gap-4", className)}>
       <Tag
         id={id}
         className={cn(size === "lg" ? "text-display-lg" : size === "md" ? "text-display-md" : "text-display-sm")}

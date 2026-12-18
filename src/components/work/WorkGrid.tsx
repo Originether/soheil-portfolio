@@ -77,9 +77,9 @@ function Card({ project: p, feature, showFallback }: { project: Project; feature
 
       <div className={cn("mt-auto", feature && "lg:order-1 lg:max-w-xl")}>
         <h2 className={cn(feature ? "text-display-lg" : "text-display-md")}>{p.title}</h2>
-        <p className="mt-2 text-lead">{p.subtitle}</p>
-        <p className="mt-4 max-w-md text-sm text-fg-muted transition-colors duration-500 group-hover:text-current group-focus-visible:text-current">{p.summary}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <p className="txt-mt-2 text-lead">{p.subtitle}</p>
+        <p className="txt-mt-4 max-w-md text-sm text-fg-muted transition-colors duration-500 group-hover:text-current group-focus-visible:text-current">{p.summary}</p>
+        <div className="txt-mt-5 flex flex-wrap gap-2">
           <Tag>{p.meta.role}</Tag>
           <Tag>{p.meta.duration}</Tag>
           <Tag>{p.year}</Tag>
@@ -99,7 +99,7 @@ export function WorkGrid() {
   return (
     <>
       {mount3D && <WorkScene lite={lite} onReady={() => setReady(true)} />}
-      <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
+      <ul className="grid el-gap-5 md:grid-cols-2 md:el-gap-6">
         {projects.map((p, i) => (
           <li key={p.slug} className={i === 0 ? "md:col-span-2" : undefined}>
             <Reveal delay={(i % 2) * 0.08}>

@@ -10,8 +10,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export function AboutHero() {
   const ref = useRef<HTMLElement>(null);
   return (
-    <section ref={ref} aria-labelledby="about-title" className="container-x pt-32 md:pt-44">
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+    <section ref={ref} aria-labelledby="about-title" className="container-x sec-t-32 md:sec-t-44">
+      <div className="grid el-gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <h1 id="about-title" className="text-display-xl">
             {["UX Designer,", "researcher", "& creative"].map((l, i) => (
@@ -28,7 +28,7 @@ export function AboutHero() {
             ))}
           </h1>
           <motion.p
-            className="text-lead mt-10 max-w-2xl"
+            className="text-lead blk-mt-10 max-w-2xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.55, ease }}

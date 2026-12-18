@@ -397,3 +397,56 @@ Mode d'emploi : [FIGMA.md](FIGMA.md).
 | `#projects.frog.takeaways.0` | Texte | Lorem ipsum dolor sit amet, consectetur adipiscing elit. |
 | `#projects.frog.takeaways.1` | Texte | Vivamus sagittis lacus vel augue laoreet rutrum. |
 | `#projects.frog.takeaways.2` | Texte | Cras mattis consectetur purus sit amet fermentum. |
+
+## Project — Limbo
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#projects.limbo.extraImages` | Cadre d'images supplémentaires | vide (galerie affichée dès qu'une image est ajoutée) |
+
+## Project — Duo Play
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#projects.duo-play.extraImages` | Cadre d'images supplémentaires | vide (galerie affichée dès qu'une image est ajoutée) |
+
+## Project — Cyberpunk
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#projects.cyberpunk.extraImages` | Cadre d'images supplémentaires | vide (galerie affichée dès qu'une image est ajoutée) |
+
+## Project — PRP
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#projects.prp.extraImages` | Cadre d'images supplémentaires | vide (galerie affichée dès qu'une image est ajoutée) |
+
+## Project — frog design
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#projects.frog.extraImages` | Cadre d'images supplémentaires | vide (galerie affichée dès qu'une image est ajoutée) |
+
+## Typography
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#style.type.display-xl` | Style de texte (calque d'exemple) | 114 px · interligne 0.96 · approche -0.035 em · graisse 600 |
+| `#style.type.display-lg` | Style de texte (calque d'exemple) | 81 px · interligne 0.98 · approche -0.03 em · graisse 600 |
+| `#style.type.display-md` | Style de texte (calque d'exemple) | 52 px · interligne 1.04 · approche -0.02 em · graisse 600 |
+| `#style.type.display-sm` | Style de texte (calque d'exemple) | 32 px · interligne 1.12 · approche -0.01 em · graisse 600 |
+| `#style.type.lead` | Style de texte (calque d'exemple) | 24 px · interligne 1.45 · approche -0.01 em · graisse 400 |
+| `#style.type.body` | Style de texte (calque d'exemple) | 17 px · interligne 1.6 · approche 0 em · graisse 400 |
+| `#style.type.small` | Style de texte (calque d'exemple) | 14 px · interligne 1.43 · approche 0 em · graisse 400 |
+| `#style.type.label` | Style de texte (calque d'exemple) | 12 px · interligne 1.2 · approche 0.16 em · graisse 700 |
+
+## Spacing
+
+| Nom du calque | Type | Valeur actuelle |
+| --- | --- | --- |
+| `#style.space.section` | Espacement (hauteur du rectangle) | 144 px |
+| `#style.space.block` | Espacement (hauteur du rectangle) | 96 px |
+| `#style.space.text` | Espacement (hauteur du rectangle) | 16 px |
+| `#style.space.grid` | Espacement (hauteur du rectangle) | 24 px |
+| `#style.space.page` | Espacement (hauteur du rectangle) | 53 px |

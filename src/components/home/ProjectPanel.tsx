@@ -25,7 +25,7 @@ export function ProjectPanel({ project: p, index, showFallback }: Props) {
     >
       {/* Fond dégradé propre au panneau (mode empilé ; en mode épinglé, la scène gère les fonds) */}
       <ProjectGradient color={p.color} pattern={p.logo} shade="bottom" className="-z-10 pinmode:hidden" />
-      <div className="container-x grid w-full gap-y-6 pb-16 pt-24 pinmode:py-0 lg:grid-cols-12 lg:gap-x-10">
+      <div className="container-x grid w-full el-gap-y-6 sec-b-16 sec-t-24 pinmode:py-0 lg:grid-cols-12 lg:el-gap-x-10">
         {/* Emplacement du logo 3D (ancre de la scène partagée) */}
         <div className="lg:order-2 lg:col-span-4 lg:col-start-8 xl:col-span-5 xl:col-start-8">
           <div
@@ -46,16 +46,16 @@ export function ProjectPanel({ project: p, index, showFallback }: Props) {
               {p.title}
             </h3>
           </L>
-          <L className="mt-2">
+          <L className="txt-mt-2">
             <p className="text-lead">{p.subtitle}</p>
           </L>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-10">
+          <div className="blk-mt-8 grid el-gap-6 sm:grid-cols-2 lg:blk-mt-10">
             <div>
               <L>
                 <h4 className="text-eyebrow">Brief</h4>
               </L>
-              <L className="mt-2">
+              <L className="txt-mt-2">
                 <p className="text-[0.95rem] leading-relaxed">{p.brief}</p>
               </L>
             </div>
@@ -63,17 +63,17 @@ export function ProjectPanel({ project: p, index, showFallback }: Props) {
               <L>
                 <h4 className="text-eyebrow">Concept</h4>
               </L>
-              <L className="mt-2">
+              <L className="txt-mt-2">
                 <p className="text-[0.95rem] leading-relaxed">{p.concept}</p>
               </L>
             </div>
           </div>
 
-          <div className="mt-7">
+          <div className="txt-mt-7">
             <L>
               <h4 className="text-eyebrow">Key takeaways</h4>
             </L>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-4">
+            <ul className="txt-mt-3 grid gap-2 sm:grid-cols-3 sm:el-gap-4">
               {p.learnings.map((l, i) => (
                 <li key={i}>
                   <L>
@@ -84,7 +84,7 @@ export function ProjectPanel({ project: p, index, showFallback }: Props) {
             </ul>
           </div>
 
-          <L className="mt-9 pb-1">
+          <L className="blk-mt-9 pb-1">
             <LinkButton
               href={`/work/${p.slug}`}
               variant="onColor"

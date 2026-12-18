@@ -9,7 +9,12 @@
  *   - calque image  « #projects.limbo.heroMedia » → l'image est exportée (WebP optimisé)
  *     dans public/media/figma/ et remplace le média ;
  *   - calque texte contenant un lien vers une vidéo (.mp4, .webm, .mov) ou un chemin
- *     « /media/… » → la vidéo remplace le média.
+ *     « /media/… » → la vidéo remplace le média ;
+ *   - cadre « #projects.limbo.extraImages » → chaque image (ou lien vidéo) placée dedans
+ *     devient une image supplémentaire du projet, dans l'ordre du cadre ;
+ *   - calque texte « #style.type.body » (page Styles) → sa taille, son interlignage, son
+ *     approche et sa graisse règlent le style de texte correspondant ;
+ *   - rectangle « #style.space.section » (page Styles) → sa hauteur règle l'espacement.
  * Le résultat est écrit dans src/data/figma.generated.json (appliqué par src/data/figma.ts).
  * Les calques masqués sont ignorés. Conventions complètes : FIGMA.md.
  *
@@ -107,10 +112,22 @@ function collect(node, found, warnings, trail = []) {
 let schema = {};
 const kindOf = (key) => schema[key.replace(/\.\d+(?=\.|$)/g, ".*")];
 
+const textOf = (node) => (node.characters ?? "").replace(/\u2028|\u2029/g, "\n").replace(/\r\n?/g, "\n").trim();
+
 /** Valeur d'un calque texte, ou `undefined` s'il faut l'ignorer. */
 function textValue(key, node, warnings) {
-  const text = (node.characters ?? "").replace(/\u2028|\u2029/g, "\n").replace(/\r\n?/g, "\n").trim();
+  const text = textOf(node);
   if (kindOf(key) !== "media") return text;
+  const media = mediaFromText(key, text, warnings);
+  if (media) return media;
+  if (text && !/^paste the video link/i.test(text)) {
+    warnings.push(`« #${key} » attend une image ou un lien vidéo (.mp4, .webm, .mov) : texte ignoré.`);
+  }
+  return undefined;
+}
+
+/** Média décrit par un texte (lien vidéo, nom de fichier vidéo, chemin /media/…), sinon `undefined`. */
+function mediaFromText(key, text, warnings) {
   // Média décrit par un lien : vidéo (.mp4…) ou fichier déposé dans /public.
   if (VIDEO_RE.test(text)) return { type: "video", src: text, ready: true };
   if (FILE_RE.test(text)) {
@@ -123,11 +140,48 @@ function textValue(key, node, warnings) {
     return media;
   }
   if (PATH_RE.test(text)) return { type: /\.(mp4|webm|mov|m4v)$/i.test(text) ? "video" : "image", src: text, ready: true };
-  if (text && !/^paste the video link/i.test(text)) {
-    warnings.push(`« #${key} » attend une image ou un lien vidéo (.mp4, .webm, .mov) : texte ignoré.`);
-  }
   return undefined;
 }
+
+const r = (v, d = 4) => Number(Number(v).toFixed(d));
+
+/** Style d'un calque texte d'exemple (« #style.type.… ») : taille, interlignage, approche, graisse. */
+function typeValue(node) {
+  const s = node.style ?? {};
+  const size = s.fontSize;
+  if (!size) return undefined;
+  const out = { size: r(size, 2) };
+  // Interlignage « Auto » : on garde celui du design.
+  if (s.lineHeightUnit && s.lineHeightUnit !== "INTRINSIC_%" && s.lineHeightPx) out.lineHeight = r(s.lineHeightPx / size, 3);
+  if (typeof s.letterSpacing === "number") out.letterSpacing = r(s.letterSpacing / size, 4);
+  if (s.fontWeight) out.weight = s.fontWeight;
+  return out;
+}
+
+/** Espacement (« #style.space.… ») : hauteur du rectangle, ou nombre écrit dans un calque texte. */
+function spaceValue(node) {
+  if (node.type === "TEXT") {
+    const n = Number(textOf(node).replace(/px$/i, "").replace(",", "."));
+    return Number.isFinite(n) ? n : undefined;
+  }
+  const h = node.absoluteBoundingBox?.height;
+  return typeof h === "number" ? r(h, 1) : undefined;
+}
+
+const RATIOS = ["16/9", "4/3", "3/2", "1/1", "4/5", "3/4", "16/10", "21/9", "9/16"];
+/** Format le plus proche parmi ceux du site. */
+function ratioOf(w, h) {
+  if (!w || !h) return "16/9";
+  const target = Math.log(w / h);
+  return RATIOS.reduce((best, x) => {
+    const [a, b] = x.split("/").map(Number);
+    const [c, d] = best.split("/").map(Number);
+    return Math.abs(Math.log(a / b) - target) < Math.abs(Math.log(c / d) - target) ? x : best;
+  });
+}
+
+/** Nom de calque par défaut de Figma (« Rectangle 12 », « image 3 »…) : pas un texte alternatif. */
+const DEFAULT_NAME = /^(rectangle|frame|image|group|ellipse|vector|polygon|star|union|subtract|component|instance|img|photo|picture)?[\s_-]*\d*$/i;
 
 /** Le calque (ou un de ses enfants) contient-il une image ? Sinon c'est un emplacement vide. */
 const hasImage = (n) => (n.fills ?? []).some((f) => f.type === "IMAGE" && f.visible !== false) || (n.children ?? []).some(hasImage);
@@ -166,9 +220,55 @@ async function main() {
   }
 
   const values = {};
-  const imageNodes = []; // { key, node, where }
+  const imageNodes = []; // { key, node, where, done? }
+  const lists = []; // { key, items }
   for (const [key, { node, where }] of found) {
-    if (!kindOf(key)) warnings.push(`« #${key} » ne correspond à aucun contenu connu (faute de frappe ?) — ${where}. Il est appliqué tel quel.`);
+    const kind = kindOf(key);
+    if (!kind) warnings.push(`« #${key} » ne correspond à aucun contenu connu (faute de frappe ?) — ${where}. Il est appliqué tel quel.`);
+    if (kind === "type") {
+      const v = node.type === "TEXT" ? typeValue(node) : undefined;
+      if (v) values[key] = v;
+      else warnings.push(`« #${key} » doit rester un calque texte (son style règle la typographie) — ${where}.`);
+      continue;
+    }
+    if (kind === "space") {
+      const v = spaceValue(node);
+      if (v !== undefined) values[key] = v;
+      else warnings.push(`« #${key} » : hauteur illisible — ${where}.`);
+      continue;
+    }
+    if (kind === "mediaList") {
+      if (!node.children) {
+        warnings.push(`« #${key} » doit être un cadre contenant les images — ${where}.`);
+        continue;
+      }
+      const list = { key, items: [] };
+      lists.push(list);
+      for (const child of node.children) {
+        if (child.visible === false) continue;
+        if (child.type === "TEXT") {
+          const media = mediaFromText(key, textOf(child), warnings);
+          // Figma nomme un calque texte d'après son contenu : ce nom n'est alors pas un texte alternatif.
+          const name = child.name.trim();
+          if (media) list.items.push({ ratio: "16/9", alt: DEFAULT_NAME.test(name) || name === textOf(child) ? "" : name, ...media });
+          continue; // texte d'aide : ignoré
+        }
+        if ((child.fills ?? []).some((f) => f.type === "VIDEO" && f.visible !== false)) {
+          warnings.push(`« #${key} » contient une vidéo Figma (non téléchargeable) : remplacez-la par un calque texte avec le lien ou le nom du fichier.`);
+          continue;
+        }
+        if (!hasImage(child)) continue;
+        const slot = list.items.push(null) - 1;
+        const alt = DEFAULT_NAME.test(child.name.trim()) ? "" : child.name.trim();
+        imageNodes.push({
+          key: `${key}.${slot}`,
+          node: child,
+          where: `${where} › ${child.name}`,
+          done: (src, meta) => (list.items[slot] = { type: "image", src, ready: true, alt, ratio: ratioOf(meta.width, meta.height) }),
+        });
+      }
+      continue;
+    }
     if (node.type === "TEXT") {
       const v = textValue(key, node, warnings);
       if (v !== undefined) values[key] = v;
@@ -205,7 +305,7 @@ async function main() {
     }
 
     if (!DRY) await mkdir(MEDIA_DIR, { recursive: true });
-    for (const { key, node, where } of imageNodes) {
+    for (const { key, node, where, done } of imageNodes) {
       const ref = fillOnly(node) ? node.fills.find((f) => f.type === "IMAGE").imageRef : null;
       const url = (ref && originals[ref]) || rendered[node.id];
       if (!url) {
@@ -214,17 +314,27 @@ async function main() {
       }
       try {
         const buf = await download(url);
-        const out = await sharp(buf).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+        const { data: out, info } = await sharp(buf).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
         const name = `${slugOf(key)}-${createHash("sha1").update(out).digest("hex").slice(0, 8)}.webp`;
         if (!DRY) await writeFile(path.join(MEDIA_DIR, name), out);
         written.add(name);
         const src = `${MEDIA_URL}/${name}`;
+        if (done) {
+          done(src, info);
+          continue;
+        }
         const last = key.split(".").pop();
         values[key] = last === "src" || last === "poster" ? src : { type: "image", src, ready: true };
       } catch (e) {
         warnings.push(`« #${key} » : ${e.message}.`);
       }
     }
+  }
+
+  // Listes d'images : numérotées dans l'ordre du cadre, texte alternatif par défaut.
+  for (const { key, items } of lists) {
+    const ok = items.filter(Boolean).map((m, i) => ({ ...m, alt: m.alt || `Additional visual ${i + 1}` }));
+    if (ok.length) values[key] = ok;
   }
 
   // ---- Bilan ----------------------------------------------------------------

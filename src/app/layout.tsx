@@ -9,6 +9,10 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/layout/Cursor";
 import { IntroLoader } from "@/components/intro/IntroLoader";
+import { styleCss } from "@/data/style";
+
+// Typographie et espacements réglés dans Figma (page « Portfolio — Styles »).
+const figmaStyle = styleCss();
 
 // Titres : Raleway (variable) — Textes : Lato.
 const display = Raleway({
@@ -69,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Décide si l'écran d'intro s'affiche (1re visite de la session) avant le premier rendu. */}
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
+        {figmaStyle && <style id="figma-style" dangerouslySetInnerHTML={{ __html: figmaStyle }} />}
       </head>
       <body>
         <Providers>

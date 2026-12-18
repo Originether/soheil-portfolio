@@ -81,6 +81,15 @@ export function applyFigma<T>(target: T, scope: string): T {
   return target;
 }
 
+/** Valeurs Figma brutes dont le chemin commence par `prefix` (ex. « style.type. »), sans le préfixe. */
+export function figmaValues(prefix: string): Record<string, Json> {
+  return Object.fromEntries(
+    Object.entries(values)
+      .filter(([k]) => k.startsWith(prefix))
+      .map(([k, v]) => [k.slice(prefix.length), v]),
+  );
+}
+
 /** Infos sur la dernière synchronisation (affichées nulle part, utiles au débogage). */
 export const figmaSync = {
   fileKey: data.fileKey ?? null,

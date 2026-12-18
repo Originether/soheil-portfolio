@@ -49,9 +49,9 @@ export function Hero() {
   return (
     <section ref={ref} aria-labelledby="hero-title" className="relative isolate">
       {/* Bloc d'introduction posé sur la vidéo de fond floutée */}
-      <div className="relative isolate pb-16 pt-28 md:pb-20 md:pt-36">
+      <div className="relative isolate sec-b-16 sec-t-28 md:sec-b-20 md:sec-t-36">
         <HeroBackdrop media={profile.heroBackground} play={play} />
-      <div className="container-x grid items-center gap-y-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-12 lg:gap-x-10">
+      <div className="container-x grid items-center el-gap-y-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-12 lg:el-gap-x-10">
         <div className="lg:col-span-8 xl:col-span-7">
           <h1 id="hero-title" className="text-display-xl">
             <Line delay={0.25} play={play}>{profile.name}</Line>
@@ -64,9 +64,9 @@ export function Hero() {
             animate={play ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1, delay: 0.6, ease }}
           >
-            <p className="text-lead mt-8 max-w-2xl">{profile.tagline}</p>
-            <p className="mt-5 max-w-xl text-fg-muted">{profile.intro}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="text-lead blk-mt-8 max-w-2xl">{profile.tagline}</p>
+            <p className="txt-mt-5 max-w-xl text-fg-muted">{profile.intro}</p>
+            <div className="blk-mt-9 flex flex-wrap gap-3">
               <a
                 href="#projets"
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-fg px-6 text-sm font-medium text-bg transition-colors hover:bg-fg/85"
@@ -85,11 +85,11 @@ export function Hero() {
 
       {/* Vidéos d'illustration */}
       <div className="container-x" data-hero-parallax>
-        <div className="grid gap-4 md:grid-cols-12 md:gap-6">
+        <div className="grid el-gap-4 md:grid-cols-12 md:el-gap-6">
           {profile.heroMedia.map((m, i) => (
             <motion.div
               key={m.src}
-              className={i === 0 ? "md:col-span-7" : "md:col-span-5 md:mt-24"}
+              className={i === 0 ? "md:col-span-7" : "md:col-span-5 md:blk-mt-24"}
               initial={{ opacity: 0, y: 40 }}
               animate={play ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 1.1, delay: 0.8 + i * 0.12, ease }}
@@ -100,7 +100,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="pb-16 md:pb-24" aria-hidden />
+      <div className="sec-b-16 md:sec-b-24" aria-hidden />
     </section>
   );
 }

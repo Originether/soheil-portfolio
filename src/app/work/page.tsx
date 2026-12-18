@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="pb-24 pt-32 md:pb-36 md:pt-44">
-      <header className="container-x grid gap-8 lg:grid-cols-12 lg:items-end">
+    <div className="sec-b-24 sec-t-32 md:sec-b-36 md:sec-t-44">
+      <header className="container-x grid el-gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <h1 className="text-display-xl">
             <RevealLine>My Work</RevealLine>
@@ -24,7 +24,7 @@ export default function WorkPage() {
           </p>
         </Reveal>
       </header>
-      <div className="container-x mt-14 md:mt-20">
+      <div className="container-x blk-mt-14 md:blk-mt-20">
         <WorkGrid />
       </div>
     </div>
