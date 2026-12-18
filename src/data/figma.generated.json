@@ -24,19 +24,22 @@
     "profile.heroBackground": {
       "type": "video",
       "src": "/media/videos/Futurama%20Season%2013%20Trailer.mp4",
-      "ready": false
+      "ready": true,
+      "poster": "/media/videos/Futurama%20Season%2013%20Trailer.jpg"
     },
     "profile.heroBackground.alt": "",
     "profile.heroMedia.0": {
       "type": "video",
       "src": "/media/videos/Futurama%20Season%2013%20Trailer.mp4",
-      "ready": false
+      "ready": true,
+      "poster": "/media/videos/Futurama%20Season%2013%20Trailer.jpg"
     },
     "profile.heroMedia.0.alt": "Showreel — excerpt 1",
     "profile.heroMedia.1": {
       "type": "video",
       "src": "/media/videos/Futurama%20Season%2013%20Trailer.mp4",
-      "ready": false
+      "ready": true,
+      "poster": "/media/videos/Futurama%20Season%2013%20Trailer.jpg"
     },
     "profile.heroMedia.1.alt": "Showreel — excerpt 2",
     "profile.intro": "Today, before being a designer, I’m first and foremost someone who draws inspiration from cultural products: cinema, TV series, animation, video games, music… all different media that inspire me every day and in my professional life. These worlds are what make me who I am today.",
