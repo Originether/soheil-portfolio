@@ -37,13 +37,18 @@ jobs:
         id: check
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-          FIGMA_FILE: ${{ vars.FIGMA_FILE }}
+          # Variable ou secret, au choix ; sinon le fichier déjà synchronisé.
+          FIGMA_FILE: ${{ vars.FIGMA_FILE || secrets.FIGMA_FILE }}
         run: |
+          if [ -z "$FIGMA_FILE" ]; then
+            FIGMA_FILE=$(jq -r '.fileKey // ""' src/data/figma.generated.json)
+          fi
           if [ -z "$FIGMA_TOKEN" ] || [ -z "$FIGMA_FILE" ]; then
             echo "::error::Ajoutez le secret FIGMA_TOKEN et la variable FIGMA_FILE (voir FIGMA.md)."
             exit 1
           fi
           KEY=$(echo "$FIGMA_FILE" | sed -E 's#.*figma\.com/(design|file|proto)/([A-Za-z0-9]+).*#\2#')
+          echo "FIGMA_FILE=$KEY" >> "$GITHUB_ENV"
           REMOTE=$(curl -sf -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/files/$KEY?depth=1" | jq -r '.version')
           LOCAL=$(jq -r '.version // ""' src/data/figma.generated.json)
           echo "Figma : $REMOTE — dernière synchro : $LOCAL"
@@ -67,7 +72,6 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-          FIGMA_FILE: ${{ vars.FIGMA_FILE }}
         run: npm run figma:sync
 
       - name: Vérification du site (build)
