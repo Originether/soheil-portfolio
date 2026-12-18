@@ -1,8 +1,8 @@
 {
   "fileKey": "3i9SGwOrLP4HqPfaiLHxPI",
   "fileName": "New portfolio",
-  "version": "2434362982087978965",
-  "lastModified": "2026-12-18T15:59:28Z",
+  "version": "2434372216782854798",
+  "lastModified": "2026-12-18T16:30:22Z",
   "values": {
     "intro.0.lines": "Soheil Sharshar, UX Explorer.\nPassionate about pop culture and discovering all kinds of things.\nThe world is full of wonders, and we should make the most of it.",
     "intro.0.title": "Who I am",
@@ -24,6 +24,7 @@
     "profile.about.statement": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
     "profile.address": "738 avenue de Dunkerque\n59160 Lomme, France",
     "profile.availability": "Available from 2027",
+    "profile.cv.url": "/media/cv-soheil-sharshar.pdf",
     "profile.email": "sharsharsoheil09@gmail.com",
     "profile.footerNote": "I’d be very happy to speak with you directly.",
     "profile.heroBackground": {
@@ -318,6 +319,59 @@
     "skills.7.media.alt": "Render of an industrial object",
     "skills.7.text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo. Praesent commodo cursus magna, vel scelerisque nisl.",
     "skills.7.title": "Product & industrial design",
+    "style.space.block": 96,
+    "style.space.grid": 24,
+    "style.space.page": 53,
+    "style.space.section": 144,
+    "style.space.text": 16,
+    "style.type.body": {
+      "size": 17,
+      "lineHeight": 1.6,
+      "letterSpacing": 0,
+      "weight": 400
+    },
+    "style.type.display-lg": {
+      "size": 81,
+      "lineHeight": 0.98,
+      "letterSpacing": -0.03,
+      "weight": 600
+    },
+    "style.type.display-md": {
+      "size": 52,
+      "lineHeight": 1.04,
+      "letterSpacing": -0.02,
+      "weight": 600
+    },
+    "style.type.display-sm": {
+      "size": 32,
+      "lineHeight": 1.12,
+      "letterSpacing": -0.01,
+      "weight": 600
+    },
+    "style.type.display-xl": {
+      "size": 114,
+      "lineHeight": 0.96,
+      "letterSpacing": -0.035,
+      "weight": 600
+    },
+    "style.type.label": {
+      "size": 12,
+      "lineHeight": 1.2,
+      "letterSpacing": 0.16,
+      "weight": 700
+    },
+    "style.type.lead": {
+      "size": 24,
+      "lineHeight": 1.45,
+      "letterSpacing": -0.01,
+      "weight": 400
+    },
+    "style.type.small": {
+      "size": 14,
+      "lineHeight": 1.43,
+      "letterSpacing": 0,
+      "weight": 400
+    },
     "timeline.0.period": "2026",
     "timeline.0.place": "frog design — Lorem ipsum",
     "timeline.0.text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis.",
