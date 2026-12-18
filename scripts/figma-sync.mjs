@@ -116,7 +116,11 @@ function textValue(key, node, warnings) {
   if (FILE_RE.test(text)) {
     const ready = existsSync(path.join(VIDEOS_DIR, text));
     if (!ready) warnings.push(`« #${key} » : déposez « ${text} » dans public/media/videos/ (en attendant, le site garde l'emplacement réservé).`);
-    return { type: "video", src: `/media/videos/${encodeURIComponent(text)}`, ready };
+    const media = { type: "video", src: `/media/videos/${encodeURIComponent(text)}`, ready };
+    // Image d'aperçu : même nom en .jpg / .webp à côté de la vidéo (facultatif).
+    const poster = [".jpg", ".webp", ".png"].map((ext) => text.replace(/\.[^.]+$/, ext)).find((n) => existsSync(path.join(VIDEOS_DIR, n)));
+    if (poster) media.poster = `/media/videos/${encodeURIComponent(poster)}`;
+    return media;
   }
   if (PATH_RE.test(text)) return { type: /\.(mp4|webm|mov|m4v)$/i.test(text) ? "video" : "image", src: text, ready: true };
   if (text && !/^paste the video link/i.test(text)) {

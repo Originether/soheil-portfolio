@@ -176,7 +176,8 @@
     "projects.limbo.heroMedia": {
       "type": "video",
       "src": "/media/videos/VID_77170209_021531_179.mp4",
-      "ready": false
+      "ready": true,
+      "poster": "/media/videos/VID_77170209_021531_179.jpg"
     },
     "projects.limbo.heroMedia.alt": "Freediver — mood",
     "projects.limbo.learnings.0": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
