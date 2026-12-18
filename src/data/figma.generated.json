@@ -1,8 +1,8 @@
 {
   "fileKey": "3i9SGwOrLP4HqPfaiLHxPI",
   "fileName": "New portfolio",
-  "version": "2434351956899842071",
-  "lastModified": "2026-12-18T15:34:26Z",
+  "version": "2434362982087978965",
+  "lastModified": "2026-12-18T15:59:28Z",
   "values": {
     "intro.0.lines": "Soheil Sharshar, UX Explorer.\nPassionate about pop culture and discovering all kinds of things.\nThe world is full of wonders, and we should make the most of it.",
     "intro.0.title": "Who I am",
@@ -15,6 +15,11 @@
     "introLabels.progressLabel": "Loading the portfolio",
     "introLabels.skip": "Skip intro",
     "profile.about.intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod.",
+    "profile.about.portrait": {
+      "type": "image",
+      "src": "/media/figma/profile-about-portrait-cab0c40f.webp",
+      "ready": true
+    },
     "profile.about.portrait.alt": "Portrait of Soheil Sharshar",
     "profile.about.statement": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
     "profile.address": "738 avenue de Dunkerque\n59160 Lomme, France",
