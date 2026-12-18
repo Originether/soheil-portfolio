@@ -18,6 +18,7 @@
  *   --dry         affiche les changements sans rien écrire
  */
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -85,6 +86,9 @@ function keyOf(name) {
 
 const VIDEO_RE = /^(https?:\/\/\S+|\/\S+)\.(mp4|webm|mov|m4v)(\?\S*)?$/i;
 const PATH_RE = /^\/(media|cards)\/\S+$/;
+/** Nom de fichier seul (« ma-video.mp4 ») : fichier déposé dans public/media/videos/. */
+const FILE_RE = /^[\w\-. ()]+\.(mp4|webm|mov|m4v)$/i;
+const VIDEOS_DIR = path.join(ROOT, "public/media/videos");
 
 /** Parcourt l'arbre et relève les calques « # ». */
 function collect(node, found, warnings, trail = []) {
@@ -109,6 +113,11 @@ function textValue(key, node, warnings) {
   if (kindOf(key) !== "media") return text;
   // Média décrit par un lien : vidéo (.mp4…) ou fichier déposé dans /public.
   if (VIDEO_RE.test(text)) return { type: "video", src: text, ready: true };
+  if (FILE_RE.test(text)) {
+    const ready = existsSync(path.join(VIDEOS_DIR, text));
+    if (!ready) warnings.push(`« #${key} » : déposez « ${text} » dans public/media/videos/ (en attendant, le site garde l'emplacement réservé).`);
+    return { type: "video", src: `/media/videos/${encodeURIComponent(text)}`, ready };
+  }
   if (PATH_RE.test(text)) return { type: /\.(mp4|webm|mov|m4v)$/i.test(text) ? "video" : "image", src: text, ready: true };
   if (text && !/^paste the video link/i.test(text)) {
     warnings.push(`« #${key} » attend une image ou un lien vidéo (.mp4, .webm, .mov) : texte ignoré.`);

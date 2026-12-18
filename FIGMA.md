@@ -66,7 +66,7 @@ Pour une mise à jour immédiate : onglet **Actions › Figma → portfolio › 
 | --- | --- |
 | Changer un texte | Modifiez le texte du calque `#…`. |
 | Changer une image | Glissez votre image sur le rectangle `#…` (ou mettez-la en remplissage du calque). Un rectangle encore gris est ignoré : le site garde son emplacement réservé. |
-| Mettre une vidéo | Remplacez le contenu du calque `#…` par un **calque texte** contenant le lien direct de la vidéo (`https://…/ma-video.mp4`), ou le chemin d'un fichier déposé dans `public/media/` (`/media/limbo/hero.mp4`). |
+| Mettre une vidéo | Dans le calque texte `#…`, écrivez soit le **lien direct** de la vidéo (`https://…/ma-video.mp4`), soit simplement le **nom du fichier** (`ma-video.mp4`) et déposez ce fichier dans `public/media/videos/`. Tant que le fichier n'y est pas, le site garde l'emplacement réservé. |
 | Modifier une liste (outils, adresse, lignes d'intro) | Une entrée par ligne dans le même calque. |
 | Ajouter un élément (objectif, enseignement, rendu, bloc de travaux…) | Dupliquez un calque et augmentez le numéro : après `#projects.limbo.objectives.3`, créez `#projects.limbo.objectives.4`. |
 | Ajouter un bloc dans « My work » | Créez `#projects.limbo.workBlocks.N.type` (texte : `text`, `image`, `video`, `text-image` ou `gallery`), puis ses champs : `.title`, `.text`, `.media`… |
@@ -78,8 +78,8 @@ Vous pouvez donc exporter en pleine qualité depuis Figma.
 
 ### Vidéos : pourquoi un lien ?
 L'API de Figma ne permet pas de télécharger les vidéos placées dans un fichier. Il faut
-donc héberger le fichier `.mp4` ailleurs (Cloudinary, Bunny, un lien direct Vimeo Pro,
-ou le dossier `public/media/` du site) et coller son lien. Les liens de page YouTube ou
+donc soit héberger le fichier `.mp4` ailleurs (Cloudinary, Bunny, un lien direct Vimeo Pro)
+et coller son lien, soit écrire son nom et placer le fichier dans `public/media/videos/`. Les liens de page YouTube ou
 Google Drive ne fonctionnent pas : il faut le lien du fichier vidéo lui-même.
 
 ---
